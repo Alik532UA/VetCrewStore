@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { absoluteFromRoot } from '#lib/config.ts';
 	import { formatUsd } from '#lib/data/currency.ts';
-	import type { ClothingSize, ProductDetail } from '#lib/data/types.ts';
+	import type { ClothingSize, ProductColor, ProductDetail } from '#lib/data/types.ts';
 	import { toast } from '#lib/controllers/toast.svelte.ts';
 	import { t, tFormat } from '#lib/i18n/index.ts';
 	import { track } from '#lib/services/analytics.ts';
@@ -23,19 +23,26 @@
 
 	let imageFailed = $state(false);
 	let selectedSize = $state<ClothingSize>('M');
+	let selectedColor = $state<ProductColor>('white');
 	let quantity = $state(1);
 
 	$effect(() => {
 		if (!product.sizes.includes(selectedSize)) {
 			selectedSize = product.sizes[0] ?? 'M';
 		}
+		if (!product.colors.some((c) => c.id === selectedColor)) {
+			selectedColor = product.defaultColor;
+		}
 		quantity = 1;
 		imageFailed = false;
 	});
 
+	const activeColor = $derived(
+		product.colors.find((c) => c.id === selectedColor) ?? product.colors[0]
+	);
 	const productName = $derived(product.name[settings.locale]);
 	const productSubtitle = $derived(product.subtitle[settings.locale]);
-	const photo = $derived(absoluteFromRoot(product.image));
+	const photo = $derived(absoluteFromRoot(activeColor.image));
 
 	const jsonLd = $derived({
 		'@context': 'https://schema.org',
@@ -59,7 +66,7 @@
 	const breadcrumbItems = $derived([{ label: productName }]);
 
 	function handleAddToCart() {
-		if (!cart.addItem(product.slug, selectedSize, quantity)) return;
+		if (!cart.addItem(product.slug, selectedSize, quantity, selectedColor)) return;
 		track('add_to_cart', { sku: product.sku, size: selectedSize, quantity });
 		toast.success(
 			tFormat('cart.addedToast', {
@@ -72,7 +79,7 @@
 	}
 
 	function handleBuyNow() {
-		if (!cart.addItem(product.slug, selectedSize, quantity)) return;
+		if (!cart.addItem(product.slug, selectedSize, quantity, selectedColor)) return;
 		track('add_to_cart', { sku: product.sku, size: selectedSize, quantity });
 		goto(localePath('/cart'));
 	}
@@ -103,7 +110,7 @@
 				<div class="detail__image">
 					{#if !imageFailed}
 						<img
-							src={withBase(product.image)}
+							src={withBase(activeColor.image)}
 							alt={productName}
 							class="detail__photo"
 							style={product.imagePosition
@@ -146,9 +153,15 @@
 
 				<ProductSelectors
 					sizes={product.sizes}
+					colors={product.colors}
 					{selectedSize}
+					{selectedColor}
 					{quantity}
 					onSizeChange={(s) => (selectedSize = s)}
+					onColorChange={(c) => {
+						selectedColor = c;
+						imageFailed = false;
+					}}
 					onQuantityChange={(q) => (quantity = q)}
 				/>
 

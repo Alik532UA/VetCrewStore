@@ -20,6 +20,16 @@ export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 export const CLOTHING_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const;
 export type ClothingSize = (typeof CLOTHING_SIZES)[number];
 
+export const PRODUCT_COLORS = ['white', 'green', 'yellow', 'pink'] as const;
+export type ProductColor = (typeof PRODUCT_COLORS)[number];
+
+export interface ProductColorVariant {
+	id: ProductColor;
+	label: MultiLangString;
+	hex: string;
+	image: string;
+}
+
 export interface ProductSummary {
 	slug: string;
 	sku: string;
@@ -30,6 +40,8 @@ export interface ProductSummary {
 	priceUsd: number;
 	inStock: boolean;
 	sizes: readonly ClothingSize[];
+	defaultColor: ProductColor;
+	colors: readonly ProductColorVariant[];
 	color: MultiLangString;
 	material: MultiLangString;
 	fit: MultiLangString;
@@ -52,6 +64,7 @@ export interface ProductFilterState {
 export interface CartItem {
 	slug: string;
 	size: ClothingSize;
+	color?: ProductColor;
 	quantity: number;
 }
 
@@ -60,6 +73,7 @@ export interface OrderItem {
 	sku: string;
 	name: string;
 	size: ClothingSize;
+	color?: ProductColor;
 	quantity: number;
 	unitPriceUsd: number;
 }

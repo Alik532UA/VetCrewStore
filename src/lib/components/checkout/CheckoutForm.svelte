@@ -92,6 +92,7 @@
 			sku: line.product.sku,
 			name: line.product.name[settings.locale],
 			size: line.size,
+			color: line.color,
 			quantity: line.quantity,
 			unitPriceUsd: line.product.priceUsd
 		}))

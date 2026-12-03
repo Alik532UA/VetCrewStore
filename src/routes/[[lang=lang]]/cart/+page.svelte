@@ -42,14 +42,14 @@
 			<div class="cart-layout">
 				<div class="cart-items-col">
 					<div class="cart-list" data-testid="cart-items-list">
-						{#each cart.lines as line (line.product.slug + '-' + line.size)}
+						{#each cart.lines as line (line.product.slug + '-' + line.size + '-' + line.color)}
 							<div
 								class="cart-item glass-card"
 								data-testid="cart-item-{line.product.slug}-{line.size.toLowerCase()}-row"
 							>
 								<a href={localePath(`/product/${line.product.slug}`)} class="cart-item__thumb-link">
 									<img
-										src={withBase(line.product.image)}
+										src={withBase(line.colorVariant.image)}
 										alt={line.product.name[settings.locale]}
 										class="cart-item__thumb"
 										width="96"
@@ -64,6 +64,11 @@
 										{line.product.name[settings.locale]}
 									</a>
 									<div class="cart-item__meta">
+										<span>
+											{t('product.spec.color')}:
+											<strong>{line.colorVariant.label[settings.locale]}</strong>
+										</span>
+										<span>&middot;</span>
 										<span>{t('product.selectSize')}: <strong>{line.size}</strong></span>
 										<span>&middot;</span>
 										<PriceTag amountUsd={line.product.priceUsd} size="sm" />
@@ -78,7 +83,12 @@
 											aria-label={t('cart.decreaseQty')}
 											data-testid="cart-decrease-{line.product.slug}-{line.size.toLowerCase()}-btn"
 											onclick={() =>
-												cart.setQuantity(line.product.slug, line.size, line.quantity - 1)}
+												cart.setQuantity(
+													line.product.slug,
+													line.size,
+													line.quantity - 1,
+													line.color
+												)}
 										>
 											<Icon name="minus" size="1rem" />
 										</button>
@@ -94,7 +104,12 @@
 											aria-label={t('cart.increaseQty')}
 											data-testid="cart-increase-{line.product.slug}-{line.size.toLowerCase()}-btn"
 											onclick={() =>
-												cart.setQuantity(line.product.slug, line.size, line.quantity + 1)}
+												cart.setQuantity(
+													line.product.slug,
+													line.size,
+													line.quantity + 1,
+													line.color
+												)}
 										>
 											<Icon name="plus" size="1rem" />
 										</button>
@@ -110,7 +125,7 @@
 										]} ({line.size})"
 										data-testid="cart-remove-{line.product.slug}-{line.size.toLowerCase()}-btn"
 										onclick={() => {
-											cart.removeItem(line.product.slug, line.size);
+											cart.removeItem(line.product.slug, line.size, line.color);
 											track('remove_from_cart', { sku: line.product.sku, size: line.size });
 										}}
 									>

@@ -50,7 +50,6 @@ export const uk = {
 	'filter.size': 'Розмір',
 	'filter.all': 'Усі',
 	'filter.noResults': 'За вибраними фільтрами товарів не знайдено.',
-	'product.viewDetails': 'Детальніше',
 	'product.chooseSize': 'Обрати розмір',
 	'product.sizes': 'Доступні розміри',
 	'product.selectSize': 'Розмір',

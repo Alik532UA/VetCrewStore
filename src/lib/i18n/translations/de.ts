@@ -50,7 +50,6 @@ export const de = {
 	'filter.size': 'Größe',
 	'filter.all': 'Alle',
 	'filter.noResults': 'Keine Artikel entsprechen Ihren Filtern.',
-	'product.viewDetails': 'Details ansehen',
 	'product.chooseSize': 'Größe wählen',
 	'product.sizes': 'Verfügbare Größen',
 	'product.selectSize': 'Größe',

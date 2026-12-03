@@ -2,8 +2,11 @@ import { browser } from '$app/env';
 import { allProducts } from '#lib/data/products.ts';
 import {
 	CLOTHING_SIZES,
+	PRODUCT_COLORS,
 	type CartItem,
 	type ClothingSize,
+	type ProductColor,
+	type ProductColorVariant,
 	type ProductSummary
 } from '#lib/data/types.ts';
 import { logService } from '#lib/services/logService.svelte.ts';
@@ -15,6 +18,8 @@ const MAX_ITEM_QUANTITY = 99;
 export interface CartLine {
 	product: ProductSummary;
 	size: ClothingSize;
+	color: ProductColor;
+	colorVariant: ProductColorVariant;
 	quantity: number;
 	lineTotalUsd: number;
 }
@@ -27,6 +32,12 @@ function isValidCartItem(value: unknown): value is CartItem {
 		return false;
 	}
 	if (!(CLOTHING_SIZES as readonly string[]).includes(item.size)) return false;
+	if (
+		item.color !== undefined &&
+		(typeof item.color !== 'string' || !(PRODUCT_COLORS as readonly string[]).includes(item.color))
+	) {
+		return false;
+	}
 	const product = allProducts.find((p) => p.slug === item.slug);
 	return Boolean(product && product.sizes.includes(item.size as ClothingSize));
 }
@@ -57,9 +68,13 @@ class CartService {
 		for (const item of this.items) {
 			const product = allProducts.find((p) => p.slug === item.slug);
 			if (!product) continue;
+			const color = item.color ?? product.colors[0].id;
+			const colorVariant = product.colors.find((c) => c.id === color) ?? product.colors[0];
 			resolved.push({
 				product,
 				size: item.size,
+				color,
+				colorVariant,
 				quantity: item.quantity,
 				lineTotalUsd: Math.round(product.priceUsd * item.quantity * 100) / 100
 			});
@@ -75,42 +90,53 @@ class CartService {
 		return Math.round(this.lines.reduce((sum, line) => sum + line.lineTotalUsd, 0) * 100) / 100;
 	}
 
-	addItem(slug: string, size: ClothingSize, quantity = 1): boolean {
+	addItem(slug: string, size: ClothingSize, quantity = 1, color: ProductColor = 'white'): boolean {
 		const product = allProducts.find((p) => p.slug === slug);
 		if (!product || !product.inStock || !product.sizes.includes(size)) return false;
 
 		const safeQty = Math.max(1, Math.min(MAX_ITEM_QUANTITY, Math.floor(quantity)));
-		const existing = this.items.find((item) => item.slug === slug && item.size === size);
+		const existing = this.items.find(
+			(item) => item.slug === slug && item.size === size && (item.color ?? 'white') === color
+		);
 
 		if (existing) {
 			this.items = this.items.map((item) =>
-				item.slug === slug && item.size === size
+				item.slug === slug && item.size === size && (item.color ?? 'white') === color
 					? { ...item, quantity: Math.min(MAX_ITEM_QUANTITY, item.quantity + safeQty) }
 					: item
 			);
 		} else {
-			this.items = [...this.items, { slug, size, quantity: safeQty }];
+			this.items = [...this.items, { slug, size, color, quantity: safeQty }];
 		}
 
-		logService.info('storage', `Added to cart: ${slug} (${size}) x${safeQty}`);
+		logService.info('storage', `Added to cart: ${slug} (${size}, ${color}) x${safeQty}`);
 		return true;
 	}
 
-	setQuantity(slug: string, size: ClothingSize, quantity: number): void {
+	setQuantity(
+		slug: string,
+		size: ClothingSize,
+		quantity: number,
+		color: ProductColor = 'white'
+	): void {
 		const rounded = Math.floor(quantity);
 		if (rounded <= 0) {
-			this.removeItem(slug, size);
+			this.removeItem(slug, size, color);
 			return;
 		}
 		const clamped = Math.min(MAX_ITEM_QUANTITY, rounded);
 		this.items = this.items.map((item) =>
-			item.slug === slug && item.size === size ? { ...item, quantity: clamped } : item
+			item.slug === slug && item.size === size && (item.color ?? 'white') === color
+				? { ...item, quantity: clamped }
+				: item
 		);
 	}
 
-	removeItem(slug: string, size: ClothingSize): void {
-		this.items = this.items.filter((item) => !(item.slug === slug && item.size === size));
-		logService.info('storage', `Removed from cart: ${slug} (${size})`);
+	removeItem(slug: string, size: ClothingSize, color: ProductColor = 'white'): void {
+		this.items = this.items.filter(
+			(item) => !(item.slug === slug && item.size === size && (item.color ?? 'white') === color)
+		);
+		logService.info('storage', `Removed from cart: ${slug} (${size}, ${color})`);
 	}
 
 	clear(): void {

@@ -1,4 +1,5 @@
 import type { ProductSummary, Translations } from '../types';
+import { buildColorVariants } from '../productColors';
 
 export const summary: ProductSummary = {
 	slug: 'butterfly-sweatshirt',
@@ -20,11 +21,18 @@ export const summary: ProductSummary = {
 	priceUsd: 49,
 	inStock: true,
 	sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+	defaultColor: 'green',
+	colors: buildColorVariants({
+		white: '/images/products/sweatshirt-butterfly.webp',
+		green: '/images/products/sweatshirt-butterfly-green.webp',
+		yellow: '/images/products/sweatshirt-butterfly-yellow.webp',
+		pink: '/images/products/sweatshirt-butterfly-pink.webp'
+	}),
 	color: {
-		en: 'White',
-		uk: 'Білий',
-		de: 'Weiß',
-		nl: 'Wit'
+		en: 'White, Green, Yellow, Pink',
+		uk: 'Білий, зелений, жовтий, рожевий',
+		de: 'Weiß, Grün, Gelb, Rosa',
+		nl: 'Wit, Groen, Geel, Roze'
 	},
 	material: {
 		en: '80% cotton, 20% recycled polyester fleece (320 g/m²)',
@@ -38,7 +46,7 @@ export const summary: ProductSummary = {
 		de: 'Unisex Relaxed Crewneck',
 		nl: 'Unisex relaxed crewneck'
 	},
-	image: '/images/products/sweatshirt-butterfly.webp',
+	image: '/images/products/sweatshirt-butterfly-green.webp',
 	imagePosition: '50% 18%'
 };
 

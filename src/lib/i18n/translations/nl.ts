@@ -50,7 +50,6 @@ export const nl = {
 	'filter.size': 'Maat',
 	'filter.all': 'Alles',
 	'filter.noResults': 'Geen items gevonden voor de gekozen filters.',
-	'product.viewDetails': 'Bekijk product',
 	'product.chooseSize': 'Kies maat',
 	'product.sizes': 'Beschikbare maten',
 	'product.selectSize': 'Maat',

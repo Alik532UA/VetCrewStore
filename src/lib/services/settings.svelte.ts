@@ -21,8 +21,8 @@ class Settings {
 	/** The language the visitor last chose, used to offer their language on arrival. */
 	preferredLocale = $state<Locale | null>(null);
 
-	/** Playful by owner's choice; see the theme note below for why that is written here. */
-	style = $state<SiteStyle>('playful');
+	/** Modern by owner's choice; see the theme note below for why that is written here. */
+	style = $state<SiteStyle>('modern');
 	favorites = $state<string[]>([]);
 
 	private themes: Theme[] = ['dark', 'light-green', 'orange-purple', 'winter'];

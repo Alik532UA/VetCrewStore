@@ -1,4 +1,5 @@
 import type { ProductSummary, Translations } from '../types';
+import { buildColorVariants } from '../productColors';
 
 export const summary: ProductSummary = {
 	slug: 'butterfly-tshirt',
@@ -20,11 +21,18 @@ export const summary: ProductSummary = {
 	priceUsd: 29,
 	inStock: true,
 	sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+	defaultColor: 'yellow',
+	colors: buildColorVariants({
+		white: '/images/products/tshirt-butterfly.webp',
+		green: '/images/products/tshirt-butterfly-green.webp',
+		yellow: '/images/products/tshirt-butterfly-yellow.webp',
+		pink: '/images/products/tshirt-butterfly-pink.webp'
+	}),
 	color: {
-		en: 'White',
-		uk: 'Білий',
-		de: 'Weiß',
-		nl: 'Wit'
+		en: 'White, Green, Yellow, Pink',
+		uk: 'Білий, зелений, жовтий, рожевий',
+		de: 'Weiß, Grün, Gelb, Rosa',
+		nl: 'Wit, Groen, Geel, Roze'
 	},
 	material: {
 		en: '100% combed cotton (190 g/m²)',
@@ -38,7 +46,7 @@ export const summary: ProductSummary = {
 		de: 'Unisex Relaxed Fit',
 		nl: 'Unisex relaxed fit'
 	},
-	image: '/images/products/tshirt-butterfly.webp',
+	image: '/images/products/tshirt-butterfly-yellow.webp',
 	imagePosition: '50% 18%'
 };
 

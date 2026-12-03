@@ -50,7 +50,6 @@ export const en = {
 	'filter.size': 'Size',
 	'filter.all': 'All',
 	'filter.noResults': 'No merch items match your current filters.',
-	'product.viewDetails': 'View product',
 	'product.chooseSize': 'Choose size',
 	'product.sizes': 'Available sizes',
 	'product.selectSize': 'Size',
