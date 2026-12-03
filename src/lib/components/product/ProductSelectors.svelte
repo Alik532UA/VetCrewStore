@@ -1,0 +1,144 @@
+<script lang="ts">
+	import type { ClothingSize } from '#lib/data/types.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+
+	interface Props {
+		sizes: readonly ClothingSize[];
+		selectedSize: ClothingSize;
+		quantity: number;
+		onSizeChange: (size: ClothingSize) => void;
+		onQuantityChange: (quantity: number) => void;
+	}
+
+	let { sizes, selectedSize, quantity, onSizeChange, onQuantityChange }: Props = $props();
+</script>
+
+<div class="detail__selectors glass-card">
+	<div class="selector-group">
+		<span class="selector-label">{t('product.selectSize')}</span>
+		<div class="size-grid" role="radiogroup" aria-label={t('product.selectSize')}>
+			{#each sizes as size (size)}
+				<button
+					type="button"
+					class="size-btn"
+					class:size-btn--active={selectedSize === size}
+					role="radio"
+					aria-checked={selectedSize === size}
+					data-testid="product-size-{size.toLowerCase()}-btn"
+					onclick={() => onSizeChange(size)}
+				>
+					{size}
+				</button>
+			{/each}
+		</div>
+	</div>
+
+	<div class="selector-group">
+		<span class="selector-label">{t('product.quantity')}</span>
+		<div class="qty-picker">
+			<button
+				type="button"
+				class="qty-btn"
+				aria-label={t('cart.decreaseQty')}
+				data-testid="product-qty-decrease-btn"
+				onclick={() => onQuantityChange(Math.max(1, quantity - 1))}
+			>
+				<Icon name="minus" size="1rem" />
+			</button>
+			<span class="qty-value" data-testid="product-qty-value">{quantity}</span>
+			<button
+				type="button"
+				class="qty-btn"
+				aria-label={t('cart.increaseQty')}
+				data-testid="product-qty-increase-btn"
+				onclick={() => onQuantityChange(Math.min(20, quantity + 1))}
+			>
+				<Icon name="plus" size="1rem" />
+			</button>
+		</div>
+	</div>
+</div>
+
+<style>
+	.detail__selectors {
+		padding: var(--space-lg);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xl);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.selector-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+	}
+
+	.selector-label {
+		font-size: 0.82rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-text-muted);
+	}
+
+	.size-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+	}
+
+	.size-btn {
+		min-width: 46px;
+		min-height: 44px;
+		padding: 0 12px;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--color-field-border);
+		background: var(--color-bg-card);
+		color: var(--color-text);
+		font-weight: 700;
+		cursor: pointer;
+		transition: all var(--transition-fast);
+	}
+
+	.size-btn:hover {
+		border-color: var(--color-field-border-hover);
+	}
+
+	.size-btn--active {
+		background: var(--color-primary);
+		color: var(--color-text-on-accent);
+		border-color: var(--color-primary);
+	}
+
+	.qty-picker {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-sm);
+		background: var(--color-bg-card);
+		padding: 4px;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--color-field-border);
+	}
+
+	.qty-btn {
+		width: 44px;
+		height: 44px;
+		border: none;
+		border-radius: var(--radius-sm);
+		background: var(--control-surface);
+		color: var(--color-text);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.qty-value {
+		min-width: 28px;
+		text-align: center;
+		font-weight: 800;
+	}
+</style>

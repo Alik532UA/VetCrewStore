@@ -1,0 +1,97 @@
+[data-theme='orange-purple'] {
+	/* Dark by its background (#1a0f2e), whatever the name suggests — see dark.css for
+	   why this is declared in CSS at all. UI-UX-v9 § 1.2, `UIUX-ONLY-LIGHT`. */
+	color-scheme: dark;
+
+	/* Palette */
+	--color-primary: #ff8c00;
+	--color-primary-light: #ffa500;
+	--color-primary-dark: #e67e00;
+
+	/* The brand colour in its *text* role.
+	   --color-primary is chosen to work as a surface, and in several themes that makes
+	   it too light to read as text on this theme's own cards. Same hue, dark enough to
+	   clear 4.5:1; where the primary already clears it, this is the primary. */
+	--color-primary-on-surface: #ff8c00; /* 7.01:1 on --color-bg-card */
+	--color-secondary: #4a2e7a;
+	--color-secondary-light: #5a189a;
+
+	/* Backgrounds */
+	--color-bg: #1a0f2e;
+	--bg-image: url('../../assets/backgrounds/bg-orange-purple-v01.webp');
+	/* Laid over --bg-image so the photograph reads as a background rather than as
+	   something to look at. Half-transparent, in this theme's own colour: the image is
+	   shared furniture, the tint is what makes it belong to the palette. */
+	--bg-tint: rgb(26 15 46 / 0.5);
+	--color-bg-surface: #261742;
+	--color-bg-warm: #2d1a4d;
+	--color-bg-card: #261742;
+	--color-bg-card-hover: #351e63;
+
+	/* Text */
+	--color-text: #f0e6ff;
+	--color-text-muted: #b3a0cc;
+	--color-text-light: #d1c1eb;
+	--color-text-on-accent: #1a0f2e;
+	/* The other themes pair the amber secondary with a dark foreground. Here the
+	   secondary is a dark purple, so the same dark foreground measured 1.7:1. */
+	--color-text-on-secondary: #f0e6ff; /* 10.70:1 on --color-secondary */
+
+	/* Border & UI */
+	--color-border: transparent;
+	--header-bg: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+	--header-border: transparent;
+	--footer-bg: #1a0f2e;
+	--footer-wave: #1a0f2e;
+	--gradient-hero: linear-gradient(135deg, #4a2e7a, #1a0f2e);
+
+	/* Components */
+	--about-note-bg: var(--glass-bg);
+	--about-note-border: transparent;
+	--apply-highlight-bg: #351e63;
+	--apply-email-bg: #4a2e7a;
+	--product-card-bg: #2d1a4d;
+	--product-card-alt-bg: #261742;
+	--store-hero: #4a2e7a;
+
+	/* A button standing on the coloured section a page opens with.
+	   Measured against --store-hero and nothing else: the same value on a white card is a
+	   white button, which is how the empty-favourites buttons disappeared. Panels that
+	   are the card colour take .btn--primary instead.
+	   Its own surface, because neither of the obvious answers works in all four themes:
+	   the card colour is a dark grey that vanishes into a dark panel, and the primary is
+	   the hero colour itself in two of them. Paired with a foreground chosen for it. */
+	--color-hero-btn: #ff8c00;
+	--color-text-on-hero-btn: #1a0f2e; /* 7.84:1 */
+
+	/* UI Alpha & Overlays */
+	--color-overlay: rgba(26, 15, 46, 0.6);
+	--color-overlay-light: rgba(255, 255, 255, 0.1);
+	--color-border-alpha: rgba(255, 255, 255, 0.1);
+	--color-field-border: rgba(255, 255, 255, 0.22);
+	--color-field-border-hover: rgba(255, 255, 255, 0.4);
+
+	/* Shadows */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+	--shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
+	--shadow-xl: 0 20px 32px rgba(0, 0, 0, 0.6);
+
+	/* Specific colors */
+	--color-success: #93bf4c;
+	--color-error: #ff6b6b;
+	--color-stat: #ff8c00;
+
+	/* Hero Shapes */
+	--hero-shape-color-1: var(--color-secondary-light);
+	--hero-shape-color-2: var(--color-primary);
+	--hero-shape-opacity: 0.15;
+
+	/* Links. Same as dark.css: the text-role token, which is this theme’s primary
+	   unchanged. 5.93:1 at worst (on --color-bg-card-hover). */
+	--color-link: var(--color-primary-on-surface);
+	--color-link-hover: var(--color-primary-light);
+	--footer-text: #f0e6ff;
+	--footer-link: var(--color-primary);
+	--footer-link-hover: var(--color-primary-light);
+}

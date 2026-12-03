@@ -1,0 +1,100 @@
+[data-theme='winter'] {
+	/* `only light` for the same reason as light-green.css — see the note there. */
+	color-scheme: only light;
+
+	/* Palette */
+	--color-primary: #4d94ff;
+	--color-primary-light: #80b3ff;
+	--color-primary-dark: #3385ff;
+
+	/* The brand colour in its *text* role.
+	   --color-primary is chosen to work as a surface, and in several themes that makes
+	   it too light to read as text on this theme's own cards. Same hue, dark enough to
+	   clear 4.5:1; where the primary already clears it, this is the primary. */
+	--color-primary-on-surface: #1f66cc; /* 5.48:1 on white, 5.08:1 on --color-bg */
+	--color-secondary: #ffb327;
+	--color-secondary-light: #ffc04a;
+
+	/* Backgrounds */
+	--color-bg: #f0f7ff;
+	--bg-image: url('../../assets/backgrounds/bg-winter-v01.webp');
+	/* Laid over --bg-image so the photograph reads as a background rather than as
+	   something to look at. Half-transparent, in this theme's own colour: the image is
+	   shared furniture, the tint is what makes it belong to the palette. */
+	--bg-tint: rgb(238 246 255 / 0.5);
+	--color-bg-surface: #e6f2ff;
+	--color-bg-warm: #ffffff;
+	--color-bg-card: #ffffff;
+	--color-bg-card-hover: #f0f7ff;
+
+	/* Text */
+	--color-text: #1a2b4d;
+	--color-text-muted: #4a5a7a;
+	--color-text-light: #667799;
+	--color-text-on-accent: #002b66;
+	--color-text-on-secondary: #002b66;
+
+	/* Border & UI */
+	--color-border: transparent;
+	--header-bg: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+	--header-border: transparent;
+	--footer-bg: #4d94ff;
+	--footer-wave: #4d94ff;
+	--gradient-hero: linear-gradient(135deg, #4d94ff, #80b3ff);
+
+	/* Components */
+	--about-note-bg: var(--glass-bg);
+	--about-note-border: transparent;
+	--apply-highlight-bg: #f0f7ff;
+	--apply-email-bg: #e6f2ff;
+	--product-card-bg: #e6f2ff;
+	--product-card-alt-bg: #f0f7ff;
+	--store-hero: #1f66cc; /* darkened: white hero text needs 4.5:1 */
+
+	/* A button standing on the coloured section a page opens with.
+	   Measured against --store-hero and nothing else: the same value on a white card is a
+	   white button, which is how the empty-favourites buttons disappeared. Panels that
+	   are the card colour take .btn--primary instead.
+	   Its own surface, because neither of the obvious answers works in all four themes:
+	   the card colour is a dark grey that vanishes into a dark panel, and the primary is
+	   the hero colour itself in two of them. Paired with a foreground chosen for it. */
+	--color-hero-btn: #ffffff;
+	--color-text-on-hero-btn: #1f66cc; /* 5.48:1 */
+
+	/* UI Alpha & Overlays */
+	--color-overlay: rgba(77, 148, 255, 0.2);
+	--color-overlay-light: rgba(255, 255, 255, 0.8);
+	--color-border-alpha: rgba(0, 0, 0, 0.05);
+	--color-field-border: rgba(0, 0, 0, 0.18);
+	--color-field-border-hover: rgba(0, 0, 0, 0.32);
+
+	/* Shadows */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+	--shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.1);
+	--shadow-xl: 0 20px 32px rgba(0, 0, 0, 0.12);
+
+	/* Specific colors */
+	--color-success: #3f6b28; /* 6.28:1 with white */
+	--color-error: #d44;
+	--color-stat: #002b66;
+
+	/* Hero Shapes */
+	--hero-shape-color-1: var(--color-primary);
+	--hero-shape-color-2: var(--color-secondary);
+	--hero-shape-opacity: 0.1;
+
+	/* Links.
+	   `--color-primary-on-surface`, not `--color-primary-dark`: `a { color: var(--color-link) }`
+	   is a global rule in base.css, so a link can land on any of this theme's surfaces,
+	   and #3385ff gave 3.28:1 on --color-bg and 3.12:1 on --color-bg-surface. This is the
+	   token that exists for the brand colour in its text role — a link is text.
+	   #1f66cc: 4.83:1 at worst (on --color-bg-surface). */
+	--color-link: var(--color-primary-on-surface);
+	/* A measured step darker rather than --color-primary, which is lighter than the link
+	   and was 2.78:1. 6.89:1 at worst. */
+	--color-link-hover: #17509f;
+	--footer-text: #ffffff;
+	--footer-link: var(--color-secondary-light);
+	--footer-link-hover: #ffffff;
+}
