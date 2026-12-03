@@ -24,13 +24,21 @@
 	let imageFailed = $state(false);
 	let imageLoaded = $state(false);
 	let selectedColor = $state<ProductColor>('white');
+	let prevColor = $state<ProductColor>('white');
 	let isHovered = $state(false);
 	let isLocked = $state(false);
 	let progress = $state(0);
 	let durationMultiplier = 1;
 
+	function setActiveColor(next: ProductColor) {
+		if (next === selectedColor) return;
+		prevColor = selectedColor;
+		selectedColor = next;
+	}
+
 	$effect(() => {
 		selectedColor = product.defaultColor;
+		prevColor = product.defaultColor;
 		isLocked = false;
 		progress = 0;
 		durationMultiplier = 1;
@@ -44,7 +52,7 @@
 			if (next >= 1) {
 				const currentIdx = product.colors.findIndex((c) => c.id === selectedColor);
 				const nextIdx = (currentIdx + 1) % product.colors.length;
-				selectedColor = product.colors[nextIdx].id;
+				setActiveColor(product.colors[nextIdx].id);
 				progress = 0;
 				durationMultiplier = 1;
 			} else {
@@ -60,7 +68,7 @@
 		if (rect.height <= 0) return;
 		const ratio = Math.max(0, Math.min(0.999, (e.clientY - rect.top) / rect.height));
 		const idx = Math.floor(ratio * product.colors.length);
-		selectedColor = product.colors[idx].id;
+		setActiveColor(product.colors[idx].id);
 		progress = 0;
 		durationMultiplier = 3;
 	}
@@ -91,6 +99,7 @@
 					alt="{t('a11y.productPhoto')} {productName} ({c.label[settings.locale]})"
 					class="product-card__photo product-card__photo--layer"
 					class:product-card__photo--loaded={imageLoaded}
+					class:product-card__photo--prev={c.id === prevColor && c.id !== activeColor.id}
 					class:product-card__photo--active={c.id === activeColor.id}
 					style={product.imagePosition ? `object-position: ${product.imagePosition}` : undefined}
 					loading={priority && c.id === product.defaultColor ? 'eager' : 'lazy'}
@@ -119,12 +128,18 @@
 			slug={product.slug}
 			colors={product.colors}
 			{selectedColor}
-			isPaused={isHovered || isLocked}
+			{isHovered}
+			{isLocked}
 			{progress}
 			onSelect={(c) => {
-				selectedColor = c;
-				isLocked = true;
-				progress = 1;
+				if (isLocked && selectedColor === c) {
+					isLocked = false;
+					progress = 0;
+				} else {
+					setActiveColor(c);
+					isLocked = true;
+					progress = 0;
+				}
 			}}
 		/>
 	{/if}
@@ -199,18 +214,27 @@
 		position: absolute;
 		inset: 0;
 		opacity: 0;
-		transition:
-			opacity 0.75s ease,
-			transform var(--transition-slow);
+		z-index: 0;
+		transition: transform var(--transition-slow);
 	}
 	:global([data-js]) .product-card__photo--layer.product-card__photo--loaded {
 		opacity: 0;
 	}
 	:global([data-js])
+		.product-card__photo--layer.product-card__photo--loaded.product-card__photo--prev,
+	.product-card__photo--layer.product-card__photo--prev {
+		opacity: 1;
+		z-index: 1;
+		transition: transform var(--transition-slow);
+	}
+	:global([data-js])
 		.product-card__photo--layer.product-card__photo--loaded.product-card__photo--active,
 	.product-card__photo--layer.product-card__photo--active {
 		opacity: 1;
-		z-index: 1;
+		z-index: 2;
+		transition:
+			opacity 0.65s ease,
+			transform var(--transition-slow);
 	}
 
 	:global(.product-card:hover) .product-card__photo {

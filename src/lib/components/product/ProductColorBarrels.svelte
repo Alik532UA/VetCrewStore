@@ -7,22 +7,32 @@
 		slug: string;
 		colors: readonly ProductColorVariant[];
 		selectedColor: ProductColor;
-		isPaused: boolean;
+		isHovered: boolean;
+		isLocked: boolean;
 		progress: number;
 		onSelect: (color: ProductColor) => void;
 	}
 
-	let { slug, colors, selectedColor, isPaused, progress, onSelect }: Props = $props();
+	let { slug, colors, selectedColor, isHovered, isLocked, progress, onSelect }: Props = $props();
 </script>
 
 <div class="product-card__barrels" role="radiogroup" aria-label={t('product.spec.color')}>
 	{#each colors as c (c.id)}
 		{@const active = selectedColor === c.id}
-		{@const fillPct = active ? (isPaused ? 100 : Math.round(progress * 100)) : 0}
+		{@const fillPct = isLocked
+			? active
+				? 0
+				: 100
+			: active
+				? isHovered
+					? 0
+					: Math.round(progress * 100)
+				: 0}
 		<button
 			type="button"
 			class="product-card__barrel"
-			class:product-card__barrel--active={active}
+			class:product-card__barrel--active={active && !isLocked}
+			class:product-card__barrel--pinned={active && isLocked}
 			role="radio"
 			aria-checked={active}
 			aria-label={c.label[settings.locale]}
@@ -44,7 +54,7 @@
 <style>
 	.product-card__barrels {
 		position: absolute;
-		left: 8px;
+		left: 0;
 		top: 2.5%;
 		bottom: 2.5%;
 		z-index: 4;
@@ -60,7 +70,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: flex-start;
-		padding-left: 4px;
+		padding-left: 0;
 		background: transparent;
 		cursor: pointer;
 	}
@@ -74,10 +84,15 @@
 		overflow: hidden;
 		display: flex;
 		align-items: flex-start;
+		transform: translateX(-50%);
 		transition: width var(--transition-fast);
 	}
 	.product-card__barrel--active .product-card__barrel-pill {
-		width: 22px;
+		width: 24px;
+		border-color: #ffffff;
+	}
+	.product-card__barrel--pinned .product-card__barrel-pill {
+		width: 30px;
 		border-color: #ffffff;
 	}
 	.product-card__barrel-fill {
