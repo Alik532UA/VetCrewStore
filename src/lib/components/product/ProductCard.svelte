@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ProductSummary } from '#lib/data/types.ts';
+	import type { ProductColor, ProductSummary } from '#lib/data/types.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
@@ -15,9 +15,11 @@
 
 	let { product, priority = false, variant = 'catalog' }: Props = $props();
 
+	let activeColor = $derived<ProductColor>(product.defaultColor);
+
 	const productName = $derived(product.name[settings.locale]);
 	const productSubtitle = $derived(product.subtitle[settings.locale]);
-	const productHref = $derived(localePath(`/product/${product.slug}`));
+	const productHref = $derived(`${localePath(`/product/${product.slug}`)}?color=${activeColor}`);
 </script>
 
 <article
@@ -33,6 +35,7 @@
 		{productHref}
 		{priority}
 		showcase={variant === 'showcase'}
+		onColorChange={(c) => (activeColor = c)}
 	/>
 
 	<div class="product-card__body">

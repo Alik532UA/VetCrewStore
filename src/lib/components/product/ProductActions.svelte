@@ -9,7 +9,7 @@
 
 	interface Props {
 		product: ProductSummary;
-		selectedSize: ClothingSize;
+		selectedSize: ClothingSize | null;
 		onAddToCart: () => void;
 		onBuyNow: () => void;
 	}
@@ -30,7 +30,9 @@
 				onclick={onAddToCart}
 			>
 				<Icon name="shopping-cart" size="1.2rem" />
-				<span>{t('product.addToCart')} ({selectedSize})</span>
+				<span>
+					{selectedSize ? `${t('product.addToCart')} (${selectedSize})` : t('product.chooseSize')}
+				</span>
 			</button>
 			<button
 				type="button"

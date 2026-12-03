@@ -7,7 +7,7 @@
 	interface Props {
 		sizes: readonly ClothingSize[];
 		colors: readonly ProductColorVariant[];
-		selectedSize: ClothingSize;
+		selectedSize: ClothingSize | null;
 		selectedColor: ProductColor;
 		quantity: number;
 		onSizeChange: (size: ClothingSize) => void;

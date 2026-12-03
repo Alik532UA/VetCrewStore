@@ -14,7 +14,7 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 	const name = (await productLink.textContent())?.trim();
 	await productLink.click();
 
-	await expect(page).toHaveURL(/\/product\/butterfly-tshirt$/);
+	await expect(page).toHaveURL(/\/product\/butterfly-tshirt(?:\?color=[a-z]+)?$/);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(name ?? '');
 
 	// Price shows primary USD and reveals approximate EUR / UAH on hover or focus.
@@ -51,6 +51,7 @@ test('the checkout form refuses to submit empty and announces validation errors'
 	page
 }) => {
 	await page.goto('/product/butterfly-tshirt');
+	await page.getByTestId('product-size-m-btn').click();
 	await page.getByTestId('add-to-cart-btn').click();
 	await page.getByTestId('nav-cart-link').click();
 	await expect(page).toHaveURL(/\/cart$/);
@@ -98,7 +99,7 @@ test('header and footer keep their images after a navigation that changes depth'
 	await page.goto('/');
 
 	await page.getByTestId('product-card-butterfly-tshirt-link').click();
-	await expect(page).toHaveURL(/\/product\/butterfly-tshirt$/);
+	await expect(page).toHaveURL(/\/product\/butterfly-tshirt(?:\?color=[a-z]+)?$/);
 
 	const unreachable = await page.evaluate(async () => {
 		const images = [...document.querySelectorAll('header img, footer img')];

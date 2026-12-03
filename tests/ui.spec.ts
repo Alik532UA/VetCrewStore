@@ -11,6 +11,7 @@ test.describe('the checkout form', () => {
 	for (const theme of THEMES) {
 		test(`fields read as fields in theme ${theme}`, async ({ page }) => {
 			await page.goto('/product/butterfly-tshirt');
+			await page.getByTestId('product-size-m-btn').click();
 			await page.getByTestId('add-to-cart-btn').click();
 			await page.goto('/cart');
 			await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);

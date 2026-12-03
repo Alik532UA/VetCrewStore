@@ -14,9 +14,17 @@
 		productHref: string;
 		priority?: boolean;
 		showcase?: boolean;
+		onColorChange?: (color: ProductColor) => void;
 	}
 
-	let { product, productName, productHref, priority = false, showcase = false }: Props = $props();
+	let {
+		product,
+		productName,
+		productHref,
+		priority = false,
+		showcase = false,
+		onColorChange
+	}: Props = $props();
 
 	const AUTO_SWITCH_MS = 10500;
 	const TICK_MS = 50;
@@ -34,11 +42,13 @@
 		if (next === selectedColor) return;
 		prevColor = selectedColor;
 		selectedColor = next;
+		onColorChange?.(next);
 	}
 
 	$effect(() => {
 		selectedColor = product.defaultColor;
 		prevColor = product.defaultColor;
+		onColorChange?.(product.defaultColor);
 		isLocked = false;
 		progress = 0;
 		durationMultiplier = 1;
