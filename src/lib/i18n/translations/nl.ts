@@ -1,9 +1,8 @@
 export const nl = {
 	'nav.store': 'Vet Crew Store',
-	'nav.catalog': 'Catalogus',
+	'nav.about': 'Over ons',
 	'nav.favorites': 'Favorieten',
 	'nav.cart': 'Winkelwagen',
-	'nav.checkout': 'Bestellen',
 	'style.modern': 'Modern',
 	'style.minimal': 'Minimalistisch',
 	'style.playful': 'Speels',
@@ -13,7 +12,6 @@ export const nl = {
 	'theme.winter': 'Wintersprookje',
 	'app.title': 'Vet Crew Store',
 	'app.title.full': 'Vet Crew Store | Officiële Charity Merch',
-	'app.title.catalog': 'Merch Catalogus | Vet Crew Store',
 	'hero.badge': 'Officiële Vet Crew Merch',
 	'hero.title': 'Draag zorg. Red levens.',
 	'hero.subtitle':
@@ -43,10 +41,6 @@ export const nl = {
 	'category.sweatshirts': 'Sweaters',
 	'currency.approx': 'Ongeveer',
 	'currency.hoverHint': 'Beweeg over de prijs voor EUR & UAH',
-	'catalog.title': 'Merch Catalogus',
-	'catalog.subtitle': 'Officiële Vet Crew kleding ter ondersteuning van geredde dieren',
-	'catalog.description':
-		'Bekijk {count} officiële Vet Crew merch-items met filters op categorie en maat.',
 	'catalog.count.one': 'item beschikbaar',
 	'catalog.count.few': 'items beschikbaar',
 	'catalog.count.many': 'items beschikbaar',
@@ -77,22 +71,16 @@ export const nl = {
 	'favs.subtitle': 'Items die je hebt bewaard',
 	'favs.empty': 'Je hebt nog geen items aan je favorieten toegevoegd.',
 	'cart.title': 'Winkelwagen',
-	'cart.subtitle': 'Controleer je gekozen items, maten en aantallen',
+	'cart.subtitle': 'Controleer je items en vul direct je bezorggegevens in',
 	'cart.empty': 'Je winkelwagen is leeg.',
-	'cart.emptyHint': 'Kies een T-shirt of sweater in de catalogus en selecteer je maat.',
+	'cart.emptyHint': 'Kies een T-shirt of sweater in de winkel en selecteer je maat.',
 	'cart.total': 'Totaal',
 	'cart.continueShopping': 'Verder winkelen',
-	'cart.proceedCheckout': 'Naar bestellen',
 	'cart.remove': 'Item verwijderen',
 	'cart.increaseQty': 'Aantal verhogen',
 	'cart.decreaseQty': 'Aantal verlagen',
 	'cart.addedToast': '{name} ({size}) × {qty} toegevoegd',
-	'checkout.title': 'Bestelling plaatsen',
-	'checkout.subtitle': 'Vul je contact- en bezorggegevens direct op de website in',
-	'checkout.summary.title': 'Besteloverzicht',
 	'checkout.shipping.title': 'Contact & Bezorggegevens',
-	'checkout.quickPickHint': 'Je winkelwagen is leeg — kies hier direct een item:',
-	'checkout.quickProduct': 'Product',
 	'checkout.stubModeBanner':
 		'Demo-bestelmodus: bestellingen worden lokaal opgeslagen totdat online betaling en backend zijn gekoppeld.',
 	'checkout.form.name': 'Volledige naam',
@@ -152,7 +140,9 @@ export const nl = {
 	'error.retry': 'Opnieuw proberen',
 	'meta.home.description':
 		'Officiële Vet Crew Store. Steun geredde dieren in Oekraïne met T-shirts en sweaters.',
+	'meta.about.description':
+		'Lees over de dierenreddingsmissie van Vet Crew, beschikbare talen en verzending.',
 	'meta.favorites.description': 'Opgeslagen Vet Crew Store items in je browser.',
-	'meta.cart.description': 'Je Vet Crew Store winkelwagen met maten, aantallen en totaal in USD.',
-	'meta.checkout.description': 'Plaats je Vet Crew Store bestelling direct op de website.'
+	'meta.cart.description':
+		'Je Vet Crew Store winkelwagen met bestelformulier, maten, aantallen en totaal in USD.'
 } as const;

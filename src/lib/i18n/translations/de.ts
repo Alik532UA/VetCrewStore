@@ -1,9 +1,8 @@
 export const de = {
 	'nav.store': 'Vet Crew Store',
-	'nav.catalog': 'Katalog',
+	'nav.about': 'Über uns',
 	'nav.favorites': 'Favoriten',
 	'nav.cart': 'Warenkorb',
-	'nav.checkout': 'Bestellen',
 	'style.modern': 'Modern',
 	'style.minimal': 'Minimalistisch',
 	'style.playful': 'Verspielt',
@@ -13,7 +12,6 @@ export const de = {
 	'theme.winter': 'Wintermärchen',
 	'app.title': 'Vet Crew Store',
 	'app.title.full': 'Vet Crew Store | Offizieller Charity-Merch',
-	'app.title.catalog': 'Merch-Katalog | Vet Crew Store',
 	'hero.badge': 'Offizieller Vet Crew Merch',
 	'hero.title': 'Fürsorge tragen. Leben retten.',
 	'hero.subtitle':
@@ -43,10 +41,6 @@ export const de = {
 	'category.sweatshirts': 'Sweatshirts',
 	'currency.approx': 'Ca.',
 	'currency.hoverHint': 'Preis für EUR & UAH berühren',
-	'catalog.title': 'Merch-Katalog',
-	'catalog.subtitle': 'Offizielle Vet Crew Kleidung für gerettete Tiere in der Ukraine',
-	'catalog.description':
-		'Entdecken Sie {count} offizielle Vet Crew Merch-Artikel mit Filtern nach Kategorie und Größe.',
 	'catalog.count.one': 'Artikel verfügbar',
 	'catalog.count.few': 'Artikel verfügbar',
 	'catalog.count.many': 'Artikel verfügbar',
@@ -77,22 +71,16 @@ export const de = {
 	'favs.subtitle': 'Artikel, die Sie gespeichert haben',
 	'favs.empty': 'Sie haben noch keine Artikel zu Ihren Favoriten hinzugefügt.',
 	'cart.title': 'Warenkorb',
-	'cart.subtitle': 'Prüfen Sie Ihre gewählten Artikel, Größen und Mengen',
+	'cart.subtitle': 'Prüfen Sie Ihre Artikel und geben Sie Ihre Lieferdaten direkt ein',
 	'cart.empty': 'Ihr Warenkorb ist leer.',
-	'cart.emptyHint': 'Wählen Sie ein T-Shirt oder Sweatshirt im Katalog und Ihre passende Größe.',
+	'cart.emptyHint': 'Wählen Sie ein T-Shirt oder Sweatshirt im Shop und Ihre passende Größe.',
 	'cart.total': 'Gesamt',
 	'cart.continueShopping': 'Weiter einkaufen',
-	'cart.proceedCheckout': 'Zur Bestellung',
 	'cart.remove': 'Artikel entfernen',
 	'cart.increaseQty': 'Menge erhöhen',
 	'cart.decreaseQty': 'Menge verringern',
 	'cart.addedToast': '{name} ({size}) × {qty} hinzugefügt',
-	'checkout.title': 'Bestellung aufgeben',
-	'checkout.subtitle': 'Geben Sie Ihre Kontaktdaten und Lieferadresse direkt auf der Website an',
-	'checkout.summary.title': 'Bestellübersicht',
 	'checkout.shipping.title': 'Kontakt & Lieferadresse',
-	'checkout.quickPickHint': 'Ihr Warenkorb ist leer — wählen Sie hier einen Artikel:',
-	'checkout.quickProduct': 'Artikel',
 	'checkout.stubModeBanner':
 		'Demo-Bestellmodus: Bestellungen werden lokal gespeichert, bis Online-Zahlung und Backend angebunden sind.',
 	'checkout.form.name': 'Vollständiger Name',
@@ -152,9 +140,9 @@ export const de = {
 	'error.retry': 'Erneut versuchen',
 	'meta.home.description':
 		'Offizieller Vet Crew Store. Unterstützen Sie gerettete Tiere in der Ukraine mit T-Shirts und Sweatshirts.',
+	'meta.about.description':
+		'Über die Rettungsmission von Vet Crew, unterstützte Sprachen und Versandinformationen.',
 	'meta.favorites.description': 'Gespeicherte Vet Crew Store Artikel in Ihrem Browser.',
 	'meta.cart.description':
-		'Ihr Vet Crew Store Warenkorb mit Größen, Mengen und Gesamtbetrag in USD.',
-	'meta.checkout.description':
-		'Geben Sie Ihre Vet Crew Store Bestellung direkt auf der Website auf.'
+		'Ihr Vet Crew Store Warenkorb samt Bestellformular, Größen, Mengen und Gesamtbetrag in USD.'
 } as const;

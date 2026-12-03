@@ -12,11 +12,10 @@ const THEMES = ['dark', 'light-green', 'orange-purple', 'winter'] as const;
 const STYLES = ['modern', 'minimal', 'playful'] as const;
 const PAGES = [
 	'/',
-	'/catalog',
+	'/about',
 	'/product/butterfly-tshirt',
 	'/favorites',
 	'/cart',
-	'/checkout',
 	'/beta-test-checklists'
 ];
 
@@ -255,21 +254,21 @@ for (const style of STYLES) {
 }
 
 test('the skip link reaches this page, not the home page', async ({ page }) => {
-	await page.goto('/catalog');
+	await page.goto('/about');
 
 	await page.keyboard.press('Tab');
 	const skip = page.locator('.skip-link');
 	await expect(skip).toBeFocused();
 
 	await page.keyboard.press('Enter');
-	await expect(page).toHaveURL(/\/catalog(#main-content)?$/);
+	await expect(page).toHaveURL(/\/about(#main-content)?$/);
 });
 
 test('the language pages declare their own language', async ({ page }) => {
 	for (const [path, lang] of [
 		['/', 'en'],
-		['/uk/catalog', 'uk'],
-		['/de/checkout', 'de'],
+		['/uk/about', 'uk'],
+		['/de/cart', 'de'],
 		['/nl', 'nl']
 	] as const) {
 		await page.goto(path);
@@ -279,7 +278,7 @@ test('the language pages declare their own language', async ({ page }) => {
 
 for (const theme of THEMES) {
 	test(`the open menus pass contrast in theme ${theme}`, async ({ page }) => {
-		await page.goto('/catalog');
+		await page.goto('/');
 		await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);
 		await page.reload();
 
@@ -305,7 +304,7 @@ for (const theme of THEMES) {
 }
 
 test('a dropdown can be operated and left with the keyboard alone', async ({ page }) => {
-	await page.goto('/catalog');
+	await page.goto('/');
 
 	await page.getByTestId('theme-toggle-btn').click();
 	// Focus moves into the menu, so the arrow keys have somewhere to start. First in the

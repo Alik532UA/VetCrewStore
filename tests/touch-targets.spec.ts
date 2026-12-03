@@ -22,7 +22,7 @@ import { expect, test, type Locator, type Page } from './fixtures';
 const WCAG_MINIMUM = 24;
 const PROJECT_STANDARD = 44;
 
-const PAGES = ['/', '/catalog', '/product/butterfly-tshirt', '/favorites', '/cart', '/checkout'];
+const PAGES = ['/', '/about', '/product/butterfly-tshirt', '/favorites', '/cart'];
 
 const INTERACTIVE = 'button, a[href], input:not([type=hidden]), select, [role="button"]';
 

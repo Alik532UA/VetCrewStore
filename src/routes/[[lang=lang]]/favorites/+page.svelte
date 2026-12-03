@@ -69,11 +69,7 @@
 					<Icon name="heart" size="4rem" class="mb-lg" />
 					<h2>{t('favs.empty')}</h2>
 					<div class="no-favorites__actions">
-						<Button
-							href={localePath('/catalog')}
-							variant="primary"
-							data-testid="explore-catalog-link"
-						>
+						<Button href={localePath('/')} variant="primary" data-testid="explore-catalog-link">
 							{t('featured.browseCatalog')}
 						</Button>
 					</div>

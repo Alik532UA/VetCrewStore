@@ -15,13 +15,11 @@
 	--color-secondary: #ffb327;
 	--color-secondary-light: #ffc04a;
 
-	/* Backgrounds */
-	--color-bg: #f0f7ff;
-	--bg-image: url('../../assets/backgrounds/bg-winter-v01.webp');
-	/* Laid over --bg-image so the photograph reads as a background rather than as
-	   something to look at. Half-transparent, in this theme's own colour: the image is
-	   shared furniture, the tint is what makes it belong to the palette. */
-	--bg-tint: rgb(238 246 255 / 0.5);
+	/* Backgrounds — Зимова казка: світло-блакитний градієнт, ближче до білого */
+	--color-bg: #f4f9ff;
+	--bg-gradient: linear-gradient(160deg, #ffffff 0%, #eff6ff 52%, #dcecff 100%);
+	--bg-glow-1: rgb(255 255 255 / 0.92);
+	--bg-glow-2: rgb(128 179 255 / 0.22);
 	--color-bg-surface: #e6f2ff;
 	--color-bg-warm: #ffffff;
 	--color-bg-card: #ffffff;

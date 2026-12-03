@@ -1,9 +1,8 @@
 export const en = {
 	'nav.store': 'Vet Crew Store',
-	'nav.catalog': 'Catalog',
+	'nav.about': 'About',
 	'nav.favorites': 'Favorites',
 	'nav.cart': 'Cart',
-	'nav.checkout': 'Order',
 	'style.modern': 'Modern',
 	'style.minimal': 'Minimal',
 	'style.playful': 'Playful',
@@ -13,7 +12,6 @@ export const en = {
 	'theme.winter': 'Winter Tale',
 	'app.title': 'Vet Crew Store',
 	'app.title.full': 'Vet Crew Store | Official Charity Merch',
-	'app.title.catalog': 'Merch Catalog | Vet Crew Store',
 	'hero.badge': 'Official Vet Crew Merch',
 	'hero.title': 'Wear Care. Save Lives.',
 	'hero.subtitle':
@@ -43,10 +41,6 @@ export const en = {
 	'category.sweatshirts': 'Sweatshirts',
 	'currency.approx': 'Approx.',
 	'currency.hoverHint': 'Hover or focus price for EUR & UAH',
-	'catalog.title': 'Merch Catalog',
-	'catalog.subtitle': 'Official Vet Crew apparel supporting rescued animals in Ukraine',
-	'catalog.description':
-		'Browse {count} official Vet Crew merch items with size and category filters.',
 	'catalog.count.one': 'item available',
 	'catalog.count.few': 'items available',
 	'catalog.count.many': 'items available',
@@ -77,22 +71,16 @@ export const en = {
 	'favs.subtitle': 'Merch items you saved for later',
 	'favs.empty': 'You have not saved any items to your favorites yet.',
 	'cart.title': 'Shopping Cart',
-	'cart.subtitle': 'Review your selected items, sizes, and quantities',
+	'cart.subtitle': 'Review your selected items and enter your delivery details',
 	'cart.empty': 'Your cart is empty.',
-	'cart.emptyHint': 'Pick a t-shirt or sweatshirt from the catalog and choose your size.',
+	'cart.emptyHint': 'Pick a t-shirt or sweatshirt in the store and choose your size.',
 	'cart.total': 'Total',
 	'cart.continueShopping': 'Continue shopping',
-	'cart.proceedCheckout': 'Proceed to order',
 	'cart.remove': 'Remove item',
 	'cart.increaseQty': 'Increase quantity',
 	'cart.decreaseQty': 'Decrease quantity',
 	'cart.addedToast': 'Added {name} ({size}) × {qty} to cart',
-	'checkout.title': 'Place Your Order',
-	'checkout.subtitle': 'Complete your delivery details right here on the website',
-	'checkout.summary.title': 'Order Summary',
 	'checkout.shipping.title': 'Contact & Delivery Details',
-	'checkout.quickPickHint': 'Your cart is empty — select an item directly below:',
-	'checkout.quickProduct': 'Product',
 	'checkout.stubModeBanner':
 		'Demo checkout mode: orders are recorded locally on this device until payment & backend sync are enabled.',
 	'checkout.form.name': 'Full Name',
@@ -152,10 +140,11 @@ export const en = {
 	'error.retry': 'Try Again',
 	'meta.home.description':
 		'Official Vet Crew Store. Support rescued animals in Ukraine with signature t-shirts and sweatshirts.',
+	'meta.about.description':
+		'Learn about Vet Crew animal rescue mission, supported languages, and merch delivery.',
 	'meta.favorites.description': 'Saved Vet Crew Store merch items stored in your browser.',
 	'meta.cart.description':
-		'Your Vet Crew Store shopping cart with sizes, quantities, and USD total.',
-	'meta.checkout.description': 'Place your Vet Crew Store merch order directly on the website.'
+		'Your Vet Crew Store shopping cart, order form, sizes, quantities, and USD total.'
 } as const;
 
 export type TranslationKey = keyof typeof en;

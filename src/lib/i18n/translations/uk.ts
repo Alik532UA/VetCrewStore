@@ -1,9 +1,8 @@
 export const uk = {
 	'nav.store': 'Vet Crew Store',
-	'nav.catalog': 'Каталог',
+	'nav.about': 'Про нас',
 	'nav.favorites': 'Обране',
 	'nav.cart': 'Кошик',
-	'nav.checkout': 'Замовити',
 	'style.modern': 'Сучасний',
 	'style.minimal': 'Мінімалізм',
 	'style.playful': 'Грайливий',
@@ -13,7 +12,6 @@ export const uk = {
 	'theme.winter': 'Зимова казка',
 	'app.title': 'Vet Crew Store',
 	'app.title.full': 'Vet Crew Store | Офіційний благодійний мерч',
-	'app.title.catalog': 'Каталог мерчу | Vet Crew Store',
 	'hero.badge': 'Офіційний мерч Vet Crew',
 	'hero.title': 'Одяг, що рятує життя',
 	'hero.subtitle':
@@ -43,10 +41,6 @@ export const uk = {
 	'category.sweatshirts': 'Світшоти',
 	'currency.approx': 'Орієнтовно',
 	'currency.hoverHint': 'Наведіть на ціну для EUR та UAH',
-	'catalog.title': 'Каталог мерчу',
-	'catalog.subtitle': 'Офіційний одяг Vet Crew на підтримку врятованих тварин в Україні',
-	'catalog.description':
-		'Перегляньте {count} позиції офіційного мерчу Vet Crew з фільтрами за категорією та розміром.',
 	'catalog.count.one': 'товар у наявності',
 	'catalog.count.few': 'товари в наявності',
 	'catalog.count.many': 'товарів у наявності',
@@ -77,22 +71,16 @@ export const uk = {
 	'favs.subtitle': 'Речі, які ви зберегли',
 	'favs.empty': 'Ви ще не додали жодного товару до обраного.',
 	'cart.title': 'Кошик',
-	'cart.subtitle': 'Перевірте обрані товари, розміри та кількість',
+	'cart.subtitle': 'Перевірте обрані речі та заповніть контактні дані доставки',
 	'cart.empty': 'Ваш кошик порожній.',
-	'cart.emptyHint': 'Оберіть футболку або світшот у каталозі та вкажіть свій розмір.',
+	'cart.emptyHint': 'Оберіть футболку або світшот у магазині та вкажіть свій розмір.',
 	'cart.total': 'Разом',
 	'cart.continueShopping': 'Продовжити покупки',
-	'cart.proceedCheckout': 'Оформити замовлення',
 	'cart.remove': 'Видалити товар',
 	'cart.increaseQty': 'Збільшити кількість',
 	'cart.decreaseQty': 'Зменшити кількість',
 	'cart.addedToast': 'Додано {name} ({size}) × {qty} у кошик',
-	'checkout.title': 'Оформлення замовлення',
-	'checkout.subtitle': 'Заповніть контактні дані та адресу доставки прямо на сайті',
-	'checkout.summary.title': 'Ваше замовлення',
 	'checkout.shipping.title': 'Контактні дані та доставка',
-	'checkout.quickPickHint': 'Кошик порожній — оберіть товар прямо тут:',
-	'checkout.quickProduct': 'Товар',
 	'checkout.stubModeBanner':
 		'Демо-режим оформлення: замовлення фіксується локально на цьому пристрої до підключення оплати та бекенду.',
 	'checkout.form.name': 'Ім’я та прізвище',
@@ -152,8 +140,9 @@ export const uk = {
 	'error.retry': 'Спробувати ще раз',
 	'meta.home.description':
 		'Офіційний Vet Crew Store. Підтримайте порятунок тварин в Україні, замовивши фірмову футболку чи світшот.',
+	'meta.about.description':
+		'Місія порятунку тварин Vet Crew, підтримувані мови та умови доставки мерчу.',
 	'meta.favorites.description': 'Товари Vet Crew Store, які ви додали в обране у своєму браузері.',
 	'meta.cart.description':
-		'Ваш кошик Vet Crew Store з обраними розмірами, кількістю та сумою в USD.',
-	'meta.checkout.description': 'Оформлення замовлення мерчу Vet Crew Store прямо на сайті.'
+		'Кошик і форма замовлення Vet Crew Store з розмірами, кількістю та сумою в USD.'
 } as const;

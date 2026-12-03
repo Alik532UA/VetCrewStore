@@ -6,24 +6,20 @@ export const prerender = true;
 
 const BLURB: Record<string, { title: string; text: string }> = {
 	'/': {
-		title: 'Home',
-		text: 'Official Vet Crew merch storefront with featured t-shirt and sweatshirt.'
+		title: 'Storefront',
+		text: 'Official Vet Crew merch storefront with t-shirts, sweatshirts, and category filters.'
 	},
-	'/catalog': {
-		title: 'Catalog',
-		text: 'All Vet Crew merch items with category, size, and keyword filters.'
+	'/about': {
+		title: 'About Vet Crew',
+		text: 'Vet Crew rescue mission, supported languages, and merch delivery information.'
 	},
 	'/favorites': {
 		title: 'Favorites',
 		text: 'Saved merch items kept locally in the visitor’s browser.'
 	},
 	'/cart': {
-		title: 'Cart',
-		text: 'Shopping cart with selected clothing sizes, quantities, and USD total.'
-	},
-	'/checkout': {
-		title: 'Checkout',
-		text: 'On-site order form for Vet Crew merch.'
+		title: 'Cart & Checkout',
+		text: 'Shopping cart with sizes, quantities, USD subtotal, and on-site order form.'
 	}
 };
 

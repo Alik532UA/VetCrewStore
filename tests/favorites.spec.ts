@@ -63,7 +63,7 @@ test.describe("a product's own page", () => {
 test.describe('the header on a phone', () => {
 	test('offers Favorites in the bar, but only once something is saved', async ({ page }) => {
 		await page.setViewportSize({ width: 480, height: 900 });
-		await page.goto('/catalog');
+		await page.goto('/');
 		await expect(page.getByTestId('header-favorites-mobile-link')).toHaveCount(0);
 
 		await page.locator('button[data-testid$="-favorite-btn"]').first().click();
@@ -77,7 +77,7 @@ test.describe('the header on a phone', () => {
 
 	test('the bar link is a phone thing — the wide layout has its own', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
-		await page.goto('/catalog');
+		await page.goto('/');
 		await page.locator('button[data-testid$="-favorite-btn"]').first().click();
 
 		await expect(page.getByTestId('nav-favorites-link')).toBeVisible();

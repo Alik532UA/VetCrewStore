@@ -7,10 +7,11 @@
 		category: string;
 		size: string;
 		search: string;
+		compact?: boolean;
 		onchange: (filters: ProductFilterState) => void;
 	}
 
-	let { category, size, search, onchange }: Props = $props();
+	let { category, size, search, compact = false, onchange }: Props = $props();
 
 	let localSearch = $derived(search);
 	let debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -28,22 +29,26 @@
 	}
 </script>
 
-<div class="filter-bar">
-	<div class="filter-bar__search">
-		<input
-			type="text"
-			placeholder={t('filter.search')}
-			aria-label={t('filter.search')}
-			value={localSearch}
-			oninput={(e) => update('search', e.currentTarget.value)}
-			class="filter-input"
-			data-testid="filter-search-input"
-		/>
-	</div>
+<div class="filter-bar" class:filter-bar--compact={compact}>
+	{#if !compact}
+		<div class="filter-bar__search">
+			<input
+				type="text"
+				placeholder={t('filter.search')}
+				aria-label={t('filter.search')}
+				value={localSearch}
+				oninput={(e) => update('search', e.currentTarget.value)}
+				class="filter-input"
+				data-testid="filter-search-input"
+			/>
+		</div>
+	{/if}
 
 	<div class="filter-bar__selects">
 		<div class="filter-group" role="group" aria-label={t('filter.category')}>
-			<span class="filter-label" aria-hidden="true">{t('filter.category')}</span>
+			{#if !compact}
+				<span class="filter-label" aria-hidden="true">{t('filter.category')}</span>
+			{/if}
 			<div class="filter-toggle-group">
 				<button
 					type="button"
@@ -71,33 +76,35 @@
 			</div>
 		</div>
 
-		<div class="filter-group" role="group" aria-label={t('filter.size')}>
-			<span class="filter-label" aria-hidden="true">{t('filter.size')}</span>
-			<div class="filter-toggle-group">
-				<button
-					type="button"
-					class="filter-toggle"
-					class:filter-toggle--active={size === ''}
-					onclick={() => update('size', '')}
-					aria-pressed={size === ''}
-					data-testid="filter-size-all-btn"
-				>
-					{t('filter.all')}
-				</button>
-				{#each CLOTHING_SIZES as s (s)}
+		{#if !compact}
+			<div class="filter-group" role="group" aria-label={t('filter.size')}>
+				<span class="filter-label" aria-hidden="true">{t('filter.size')}</span>
+				<div class="filter-toggle-group">
 					<button
 						type="button"
 						class="filter-toggle"
-						class:filter-toggle--active={size === s}
-						onclick={() => update('size', s)}
-						aria-pressed={size === s}
-						data-testid="filter-size-{s.toLowerCase()}-btn"
+						class:filter-toggle--active={size === ''}
+						onclick={() => update('size', '')}
+						aria-pressed={size === ''}
+						data-testid="filter-size-all-btn"
 					>
-						{s}
+						{t('filter.all')}
 					</button>
-				{/each}
+					{#each CLOTHING_SIZES as s (s)}
+						<button
+							type="button"
+							class="filter-toggle"
+							class:filter-toggle--active={size === s}
+							onclick={() => update('size', s)}
+							aria-pressed={size === s}
+							data-testid="filter-size-{s.toLowerCase()}-btn"
+						>
+							{s}
+						</button>
+					{/each}
+				</div>
 			</div>
-		</div>
+		{/if}
 	</div>
 </div>
 
@@ -111,6 +118,27 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-lg);
+	}
+
+	.filter-bar--compact {
+		width: fit-content;
+		max-width: 100%;
+		margin: 0 auto var(--space-2xl);
+		padding: var(--space-sm) var(--space-md);
+		border-radius: var(--radius-full);
+	}
+
+	.filter-bar--compact .filter-group {
+		min-width: 0;
+		flex: none;
+	}
+
+	.filter-bar--compact .filter-toggle-group {
+		justify-content: center;
+	}
+
+	.filter-bar--compact .filter-toggle {
+		border-radius: var(--radius-full);
 	}
 
 	.filter-bar__search {
@@ -196,6 +224,10 @@
 	}
 
 	@media (max-width: 600px) {
+		.filter-bar--compact {
+			border-radius: var(--radius-lg);
+		}
+
 		.filter-bar__selects {
 			flex-direction: column;
 			gap: var(--space-md);

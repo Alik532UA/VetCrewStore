@@ -21,7 +21,7 @@
 	const productName = $derived(
 		(page.data as { product?: { name?: MultiLangString } })?.product?.name?.[settings.locale]
 	);
-	const orderHref = $derived(localePath('/checkout'));
+	const orderHref = $derived(localePath('/cart'));
 	const orderLabel = $derived(
 		productName ? `${qrStrings.orderButton}: ${productName}` : qrStrings.orderButton
 	);

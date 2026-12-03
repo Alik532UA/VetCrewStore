@@ -10,9 +10,6 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 }) => {
 	await page.goto('/');
 
-	await page.getByTestId('nav-catalog-link').click();
-	await expect(page).toHaveURL(/\/catalog$/);
-
 	const productLink = page.getByTestId('product-card-butterfly-tshirt-link');
 	const name = (await productLink.textContent())?.trim();
 	await productLink.click();
@@ -36,9 +33,6 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 	await expect(page).toHaveURL(/\/cart$/);
 	await expect(page.getByTestId('cart-item-butterfly-tshirt-l-row')).toBeVisible();
 
-	await page.getByTestId('cart-checkout-link').click();
-	await expect(page).toHaveURL(/\/checkout$/);
-
 	await page.getByTestId('checkout-name-input').fill('Olena Koval');
 	await page.getByTestId('checkout-email-input').fill('olena@example.org');
 	await page.getByTestId('checkout-phone-input').fill('+380671112233');
@@ -56,7 +50,10 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 test('the checkout form refuses to submit empty and announces validation errors', async ({
 	page
 }) => {
-	await page.goto('/checkout');
+	await page.goto('/product/butterfly-tshirt');
+	await page.getByTestId('add-to-cart-btn').click();
+	await page.getByTestId('nav-cart-link').click();
+	await expect(page).toHaveURL(/\/cart$/);
 
 	await page.getByTestId('checkout-submit-btn').click();
 
@@ -68,7 +65,7 @@ test('the checkout form refuses to submit empty and announces validation errors'
 });
 
 test('filtering narrows the catalog and survives a reload', async ({ page }) => {
-	await page.goto('/catalog');
+	await page.goto('/');
 
 	const all = await page.getByTestId('catalog-list').locator('article').count();
 	expect(all).toBe(2);
@@ -87,7 +84,7 @@ test('filtering narrows the catalog and survives a reload', async ({ page }) => 
 });
 
 test('a favourite survives a reload', async ({ page }) => {
-	await page.goto('/catalog');
+	await page.goto('/');
 
 	await page.getByTestId('product-card-butterfly-tshirt-favorite-btn').click();
 	await page.goto('/favorites');
@@ -98,7 +95,7 @@ test('a favourite survives a reload', async ({ page }) => {
 test('header and footer keep their images after a navigation that changes depth', async ({
 	page
 }) => {
-	await page.goto('/catalog');
+	await page.goto('/');
 
 	await page.getByTestId('product-card-butterfly-tshirt-link').click();
 	await expect(page).toHaveURL(/\/product\/butterfly-tshirt$/);

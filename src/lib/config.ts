@@ -30,7 +30,7 @@ export const CRAWL_BLOCKED: readonly string[] = [];
 /**
  * Static pages included in `sitemap.xml` and `llms.txt`.
  */
-export const INDEXED_PATHS = ['/', '/catalog', '/favorites', '/cart', '/checkout'] as const;
+export const INDEXED_PATHS = ['/', '/about', '/favorites', '/cart'] as const;
 
 /** Contact addresses in one place. */
 export const CONTACT_EMAIL = {

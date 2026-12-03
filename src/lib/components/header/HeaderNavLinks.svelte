@@ -42,13 +42,13 @@
 	 * the footer, and this is a form to fill in rather than something to add.
 	 */
 	const navItems: { href: string; label: TranslationKey; icon: IconName }[] = [
-		{ href: '/catalog', label: 'nav.catalog', icon: 'shirt' },
-		{ href: '/favorites', label: 'nav.favorites', icon: 'heart' },
-		{ href: '/cart', label: 'nav.cart', icon: 'shopping-cart' }
+		{ href: '/about', label: 'nav.about', icon: 'paw' },
+		{ href: '/favorites', label: 'nav.favorites', icon: 'heart' }
 	];
 
 	const isHomeActive = $derived(isLinkActive('/'));
-	const isCheckoutActive = $derived(isLinkActive('/checkout'));
+	const isCartActive = $derived(isLinkActive('/cart'));
+	const isCartEmpty = $derived(cart.totalItems === 0 && !isCartActive);
 </script>
 
 <!-- `header__logo--active` carries no rule of its own: it is how HeaderTabWave finds
@@ -82,26 +82,27 @@
 		{#if item.href === '/favorites' && settings.favorites.length > 0}
 			<span class="header__fav-count">{settings.favorites.length}</span>
 		{/if}
-		{#if item.href === '/cart' && cart.totalItems > 0}
-			<span class="header__fav-count" data-testid="nav-cart-count-badge">{cart.totalItems}</span>
-		{/if}
 	</a>
 {/each}
 
 <a
-	href={localePath('/checkout')}
+	href={localePath('/cart')}
 	class="header__link header__cta"
-	class:header__link--active={isCheckoutActive}
-	class:header__cta--active={isCheckoutActive}
-	aria-current={isCheckoutActive ? 'page' : undefined}
+	class:header__cta--empty={isCartEmpty}
+	class:header__link--active={isCartActive}
+	class:header__cta--active={isCartActive}
+	aria-current={isCartActive ? 'page' : undefined}
 	onclick={(e) => {
 		onNavigate();
 		standMode.handleStandOnlyClick(e);
 	}}
-	data-testid="nav-checkout-link"
+	data-testid="nav-cart-link"
 >
-	<Icon name="shopping-bag" size="1.05rem" class="header__link-icon" />
-	<span class="header__link-label">{t('nav.checkout')}</span>
+	<Icon name="shopping-cart" size="1.05rem" class="header__link-icon" />
+	<span class="header__link-label">{t('nav.cart')}</span>
+	{#if cart.totalItems > 0}
+		<span class="header__cta-count" data-testid="nav-cart-count-badge">{cart.totalItems}</span>
+	{/if}
 </a>
 
 <style>
@@ -198,6 +199,19 @@
 		box-shadow: var(--shadow-sm);
 	}
 
+	.header__cta-count {
+		position: relative;
+		z-index: 2;
+		background: var(--color-bg-surface);
+		color: var(--color-text);
+		font-size: 0.75rem;
+		padding: 2px 7px;
+		border-radius: var(--radius-full);
+		font-weight: 800;
+		line-height: 1.2;
+		box-shadow: var(--shadow-sm);
+	}
+
 	.header__cta {
 		position: relative;
 		padding: 0 20px 8px;
@@ -230,6 +244,26 @@
 	.header__cta:hover::before {
 		background: var(--color-primary-light);
 		box-shadow: 0 6px 20px color-mix(in srgb, var(--color-primary) 35%, transparent);
+	}
+
+	.header__cta--empty {
+		color: var(--color-text);
+	}
+
+	.header__cta--empty::before {
+		background: var(--control-surface);
+		border: 1px solid var(--color-field-border);
+		box-shadow: none;
+	}
+
+	.header__cta--empty:hover {
+		color: var(--color-primary-on-surface);
+	}
+
+	.header__cta--empty:hover::before {
+		background: var(--color-bg-surface);
+		border-color: var(--color-primary);
+		box-shadow: var(--shadow-sm);
 	}
 
 	.header__cta--active {
@@ -306,6 +340,11 @@
 			   4.5 for a 15px label, and it clears the first only. */
 			border: 2px solid var(--color-primary);
 			color: var(--color-text);
+		}
+
+		.header__cta--empty {
+			background: var(--control-surface);
+			border: 1px solid var(--color-field-border);
 		}
 
 		.header__cta::before {

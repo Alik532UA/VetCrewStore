@@ -56,10 +56,7 @@
 		}
 	});
 
-	const breadcrumbItems = $derived([
-		{ label: t('nav.catalog'), href: '/catalog' },
-		{ label: productName }
-	]);
+	const breadcrumbItems = $derived([{ label: productName }]);
 
 	function handleAddToCart() {
 		if (!cart.addItem(product.slug, selectedSize, quantity)) return;
@@ -77,7 +74,7 @@
 	function handleBuyNow() {
 		if (!cart.addItem(product.slug, selectedSize, quantity)) return;
 		track('add_to_cart', { sku: product.sku, size: selectedSize, quantity });
-		goto(localePath('/checkout'));
+		goto(localePath('/cart'));
 	}
 </script>
 

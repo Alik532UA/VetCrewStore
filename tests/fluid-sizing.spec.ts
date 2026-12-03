@@ -33,11 +33,10 @@ import { expect, test } from './fixtures';
 
 const PAGES = [
 	'/',
-	'/catalog',
+	'/about',
 	'/product/butterfly-tshirt',
 	'/favorites',
 	'/cart',
-	'/checkout',
 	// The longest text on the site sits here, in rows of vote buttons that wrap.
 	'/beta-test-checklists'
 ];

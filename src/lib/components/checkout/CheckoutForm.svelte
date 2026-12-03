@@ -1,24 +1,19 @@
 <script lang="ts">
-	import { allProducts } from '#lib/data/products.ts';
 	import { orderSchema, type OrderFormValues } from '#lib/data/schemas.ts';
-	import { type ClothingSize, type OrderItem, type OrderReceipt } from '#lib/data/types.ts';
+	import { type OrderItem, type OrderReceipt } from '#lib/data/types.ts';
 	import { t, type TranslationKey } from '#lib/i18n/index.ts';
 	import { track } from '#lib/services/analytics.ts';
 	import { cart } from '#lib/services/cart.svelte.ts';
-	import {
-		clearLastOrderReceipt,
-		getLastOrderReceipt,
-		submitOrder
-	} from '#lib/services/orderService.ts';
+	import { submitOrder } from '#lib/services/orderService.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
-	import CheckoutReceipt from './CheckoutReceipt.svelte';
-	import CheckoutSummary from './CheckoutSummary.svelte';
 
-	let quickSlug = $state(allProducts[0]?.slug ?? 'butterfly-tshirt');
-	let quickSize = $state<ClothingSize>('M');
-	let quickQty = $state(1);
+	interface Props {
+		onSuccess: (receipt: OrderReceipt) => void;
+	}
+
+	let { onSuccess }: Props = $props();
 
 	let formData = $state<OrderFormValues>({
 		name: '',
@@ -36,7 +31,6 @@
 
 	let errors = $state<Partial<Record<keyof OrderFormValues, string>>>({});
 	let submitting = $state(false);
-	let receipt = $state<OrderReceipt | null>(getLastOrderReceipt());
 
 	interface FieldSpec {
 		name: Exclude<keyof OrderFormValues, 'comment'>;
@@ -92,31 +86,15 @@
 		}
 	];
 
-	const usingCart = $derived(cart.lines.length > 0);
-	const quickProduct = $derived(allProducts.find((p) => p.slug === quickSlug) ?? allProducts[0]);
-
 	const orderItems = $derived<OrderItem[]>(
-		usingCart
-			? cart.lines.map((line) => ({
-					slug: line.product.slug,
-					sku: line.product.sku,
-					name: line.product.name[settings.locale],
-					size: line.size,
-					quantity: line.quantity,
-					unitPriceUsd: line.product.priceUsd
-				}))
-			: quickProduct
-				? [
-						{
-							slug: quickProduct.slug,
-							sku: quickProduct.sku,
-							name: quickProduct.name[settings.locale],
-							size: quickSize,
-							quantity: quickQty,
-							unitPriceUsd: quickProduct.priceUsd
-						}
-					]
-				: []
+		cart.lines.map((line) => ({
+			slug: line.product.slug,
+			sku: line.product.sku,
+			name: line.product.name[settings.locale],
+			size: line.size,
+			quantity: line.quantity,
+			unitPriceUsd: line.product.priceUsd
+		}))
 	);
 
 	const subtotalUsd = $derived(
@@ -156,104 +134,77 @@
 				items_count: orderItems.reduce((n, i) => n + i.quantity, 0),
 				subtotal_usd: subtotalUsd
 			});
-			if (usingCart) cart.clear();
-			receipt = result;
+			cart.clear();
+			onSuccess(result);
 		} finally {
 			submitting = false;
 		}
 	}
-
-	function startNewOrder() {
-		clearLastOrderReceipt();
-		receipt = null;
-	}
 </script>
 
-{#if receipt}
-	<CheckoutReceipt {receipt} onNewOrder={startNewOrder} />
-{:else}
-	<div class="checkout-layout">
-		<CheckoutSummary
-			{usingCart}
-			{orderItems}
-			{subtotalUsd}
-			bind:quickSlug
-			bind:quickSize
-			bind:quickQty
-		/>
-
-		<form
-			class="checkout-form glass-card"
-			onsubmit={handleSubmit}
-			novalidate
-			data-testid="checkout-form"
-		>
-			<h2 class="checkout-heading">{t('checkout.shipping.title')}</h2>
-			<div class="form-grid">
-				{#each FIELDS as field (field.name)}
-					{@const err = errors[field.name]}
-					<div class="form-group">
-						<label for={fieldId(field.name)}>{t(field.labelKey)}</label>
-						<input
-							id={fieldId(field.name)}
-							type={field.type}
-							autocomplete={field.autocomplete}
-							bind:value={formData[field.name]}
-							aria-invalid={Boolean(err)}
-							aria-describedby={err ? errorId(field.name) : undefined}
-							placeholder={field.placeholderKey
-								? t(field.placeholderKey)
-								: field.placeholderLiteral}
-							data-testid="checkout-{field.name}-input"
-						/>
-						{#if err}
-							<span
-								class="error-text"
-								id={errorId(field.name)}
-								role="alert"
-								data-testid="checkout-{field.name}-error"
-							>
-								{t(err as TranslationKey)}
-							</span>
-						{/if}
-					</div>
-				{/each}
-
-				<div class="form-group form-group--full">
-					<label for={fieldId('comment')}>{t('checkout.form.comment')}</label>
-					<textarea
-						id={fieldId('comment')}
-						rows="3"
-						bind:value={formData.comment}
-						placeholder={t('checkout.form.comment.placeholder')}
-						data-testid="checkout-comment-textarea"></textarea>
-				</div>
+<form
+	class="checkout-form glass-card"
+	onsubmit={handleSubmit}
+	novalidate
+	data-testid="checkout-form"
+>
+	<h2 class="checkout-heading">{t('checkout.shipping.title')}</h2>
+	<div class="form-grid">
+		{#each FIELDS as field (field.name)}
+			{@const err = errors[field.name]}
+			<div class="form-group">
+				<label for={fieldId(field.name)}>{t(field.labelKey)}</label>
+				<input
+					id={fieldId(field.name)}
+					type={field.type}
+					autocomplete={field.autocomplete}
+					bind:value={formData[field.name]}
+					aria-invalid={Boolean(err)}
+					aria-describedby={err ? errorId(field.name) : undefined}
+					placeholder={field.placeholderKey ? t(field.placeholderKey) : field.placeholderLiteral}
+					data-testid="checkout-{field.name}-input"
+				/>
+				{#if err}
+					<span
+						class="error-text"
+						id={errorId(field.name)}
+						role="alert"
+						data-testid="checkout-{field.name}-error"
+					>
+						{t(err as TranslationKey)}
+					</span>
+				{/if}
 			</div>
+		{/each}
 
-			<div class="checkout-submit">
-				<Button
-					type="submit"
-					size="lg"
-					disabled={submitting}
-					class="checkout-submit__btn"
-					data-testid="checkout-submit-btn"
-				>
-					<Icon name="shopping-bag" size="1.2rem" />
-					<span>{t('checkout.form.submit')}</span>
-				</Button>
-			</div>
-		</form>
+		<div class="form-group form-group--full">
+			<label for={fieldId('comment')}>{t('checkout.form.comment')}</label>
+			<textarea
+				id={fieldId('comment')}
+				rows="3"
+				bind:value={formData.comment}
+				placeholder={t('checkout.form.comment.placeholder')}
+				data-testid="checkout-comment-textarea"></textarea>
+		</div>
 	</div>
-{/if}
+
+	<p class="checkout-demo-note">{t('checkout.stubModeBanner')}</p>
+
+	<div class="checkout-submit">
+		<Button
+			type="submit"
+			size="lg"
+			disabled={submitting}
+			class="checkout-submit__btn"
+			data-testid="checkout-submit-btn"
+		>
+			<Icon name="shopping-bag" size="1.2rem" />
+			<span>{t('checkout.form.submit')}</span>
+		</Button>
+	</div>
+</form>
 
 <style>
-	.checkout-layout {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-		gap: var(--space-xl);
-		align-items: start;
-	}
-
 	.checkout-form {
 		padding: var(--space-xl);
 	}
@@ -309,8 +260,18 @@
 		font-weight: 600;
 	}
 
+	.checkout-demo-note {
+		margin: var(--space-lg) 0 0;
+		padding: var(--space-sm) var(--space-md);
+		border-radius: var(--radius-md);
+		background: var(--control-surface);
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+
 	.checkout-submit {
-		margin-top: var(--space-xl);
+		margin-top: var(--space-lg);
 	}
 
 	:global(.checkout-submit__btn) {
@@ -319,7 +280,6 @@
 	}
 
 	@media (max-width: 768px) {
-		.checkout-layout,
 		.form-grid {
 			grid-template-columns: 1fr;
 		}

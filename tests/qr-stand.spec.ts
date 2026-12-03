@@ -18,7 +18,7 @@ test.describe('QR handoff and stand mode', () => {
 
 	test('?stand=qr intercepts header Order CTA into the QR modal', async ({ page }) => {
 		await page.goto('/product/butterfly-tshirt?stand=qr');
-		await page.getByTestId('nav-checkout-link').click();
+		await page.getByTestId('nav-cart-link').click();
 		await expect(page.getByTestId('qr-modal-overlay')).toBeVisible();
 		await page.getByTestId('qr-modal-close-btn').click();
 		await expect(page.getByTestId('qr-modal-overlay')).toBeHidden();

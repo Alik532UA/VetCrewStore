@@ -69,7 +69,7 @@
 		<Button type="button" variant="primary" onclick={onNewOrder} data-testid="checkout-new-btn">
 			{t('checkout.newOrder')}
 		</Button>
-		<Button href={localePath('/catalog')} variant="secondary" data-testid="checkout-catalog-link">
+		<Button href={localePath('/')} variant="secondary" data-testid="checkout-catalog-link">
 			{t('product.backToCatalog')}
 		</Button>
 	</div>

@@ -71,22 +71,15 @@ describe('absolute page addresses', () => {
 	it('an inner page carries no trailing slash in any language', () => {
 		for (const locale of LOCALES) {
 			const segment = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-			expect(prefixedUrl('/catalog', locale)).toBe(
-				`${SITE_ORIGIN}${PROJECT_SITE_BASE}${segment}/catalog`
+			expect(prefixedUrl('/about', locale)).toBe(
+				`${SITE_ORIGIN}${PROJECT_SITE_BASE}${segment}/about`
 			);
 		}
 	});
 
 	/* No address of ours may name the base path twice, or drop it. */
 	it('every address sits under the base exactly once', () => {
-		for (const path of [
-			'/',
-			'/catalog',
-			'/product/butterfly-tshirt',
-			'/cart',
-			'/checkout',
-			'/favorites'
-		]) {
+		for (const path of ['/', '/about', '/product/butterfly-tshirt', '/cart', '/favorites']) {
 			for (const locale of LOCALES) {
 				const url = prefixedUrl(path, locale);
 				expect(url.startsWith(`${SITE_ORIGIN}${PROJECT_SITE_BASE}`)).toBe(true);
@@ -101,9 +94,7 @@ describe('absolute page addresses', () => {
 	 */
 	it('absoluteLocale() is localeUrl() with the build constants', () => {
 		for (const locale of LOCALES) {
-			expect(absoluteLocale('/catalog', locale)).toBe(
-				localeUrl(SITE_ORIGIN, '', '/catalog', locale)
-			);
+			expect(absoluteLocale('/about', locale)).toBe(localeUrl(SITE_ORIGIN, '', '/about', locale));
 		}
 	});
 });

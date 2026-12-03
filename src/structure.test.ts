@@ -64,8 +64,7 @@ const LIMITS: Array<[RegExp, number]> = [
  * rounded up: headroom is permission to grow, which is what the list exists to deny.
  */
 const OVERSIZED: Record<string, number> = {
-	'src/lib/components/ui/Minimap.svelte': 381,
-	'src/routes/+layout.svelte': 334
+	'src/lib/components/ui/Minimap.svelte': 381
 };
 
 /** Everything under `src/` that can be imported, tests and stylesheets included. */

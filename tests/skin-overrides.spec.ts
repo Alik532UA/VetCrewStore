@@ -83,7 +83,7 @@ for (const { style, rotationDeg, scale, translateY, note } of EXPECTED) {
 			}
 		}, style);
 
-		await page.goto('/catalog');
+		await page.goto('/');
 		await expect(page.locator('main')).toBeVisible();
 		await expect(page.locator('html')).toHaveAttribute('data-style', style);
 

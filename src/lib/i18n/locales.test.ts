@@ -46,12 +46,12 @@ describe('localeSegment', () => {
 describe('splitLocale', () => {
 	it('reads the default locale from an unprefixed path', () => {
 		expect(splitLocale('/')).toEqual({ locale: DEFAULT_LOCALE, path: '/' });
-		expect(splitLocale('/catalog')).toEqual({ locale: DEFAULT_LOCALE, path: '/catalog' });
+		expect(splitLocale('/about')).toEqual({ locale: DEFAULT_LOCALE, path: '/about' });
 	});
 
 	it('reads a prefixed locale and strips it', () => {
 		expect(splitLocale('/uk')).toEqual({ locale: 'uk', path: '/' });
-		expect(splitLocale('/de/catalog')).toEqual({ locale: 'de', path: '/catalog' });
+		expect(splitLocale('/de/about')).toEqual({ locale: 'de', path: '/about' });
 		expect(splitLocale('/nl/product/butterfly-tshirt')).toEqual({
 			locale: 'nl',
 			path: '/product/butterfly-tshirt'
@@ -59,8 +59,8 @@ describe('splitLocale', () => {
 	});
 
 	it('does not mistake a route segment for a language', () => {
-		expect(splitLocale('/catalog')).toEqual({ locale: DEFAULT_LOCALE, path: '/catalog' });
-		expect(splitLocale('/checkout')).toEqual({ locale: DEFAULT_LOCALE, path: '/checkout' });
+		expect(splitLocale('/about')).toEqual({ locale: DEFAULT_LOCALE, path: '/about' });
+		expect(splitLocale('/cart')).toEqual({ locale: DEFAULT_LOCALE, path: '/cart' });
 	});
 
 	it('round-trips every locale', () => {

@@ -10,7 +10,9 @@ const THEMES = ['dark', 'light-green', 'orange-purple', 'winter'] as const;
 test.describe('the checkout form', () => {
 	for (const theme of THEMES) {
 		test(`fields read as fields in theme ${theme}`, async ({ page }) => {
-			await page.goto('/checkout');
+			await page.goto('/product/butterfly-tshirt');
+			await page.getByTestId('add-to-cart-btn').click();
+			await page.goto('/cart');
 			await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);
 			await page.reload();
 
@@ -50,7 +52,7 @@ test.describe('the checkout form', () => {
 });
 
 test('the sticky header hides what scrolls under it', async ({ page }) => {
-	await page.goto('/checkout');
+	await page.goto('/about');
 	await page.evaluate(() => window.scrollTo(0, 400));
 
 	const header = await page.evaluate(() => {
@@ -72,7 +74,7 @@ test('the sticky header hides what scrolls under it', async ({ page }) => {
 test.describe('the home showcase and about heading', () => {
 	test('renders both flagship products on the home page without a carousel', async ({ page }) => {
 		await page.goto('/');
-		const cards = page.getByTestId('home-showcase-list').locator('.product-card');
+		const cards = page.getByTestId('catalog-list').locator('.product-card');
 		await expect(cards).toHaveCount(2);
 		await expect(page.getByTestId('product-card-butterfly-tshirt-card')).toBeVisible();
 		await expect(page.getByTestId('product-card-butterfly-sweatshirt-card')).toBeVisible();
@@ -81,17 +83,16 @@ test.describe('the home showcase and about heading', () => {
 	for (const lang of ['/', '/uk', '/de', '/nl'] as const) {
 		test(`keeps the about title centred (${lang})`, async ({ page }) => {
 			await page.setViewportSize({ width: 1280, height: 800 });
-			await page.goto(lang);
+			await page.goto(lang === '/' ? '/about' : `${lang}/about`);
 
-			const title = page.locator('.about .section__title');
-			await title.scrollIntoViewIfNeeded();
+			const title = page.locator('.about-hero__title');
 			const metrics = await title.evaluate((el) => {
 				const r = el.getBoundingClientRect();
 				const cs = getComputedStyle(el);
-				const card = el.closest('.about__card')!.getBoundingClientRect();
+				const container = el.closest('.container')!.getBoundingClientRect();
 				return {
-					leftOffset: r.left - card.left,
-					rightOffset: card.right - r.right,
+					leftOffset: r.left - container.left,
+					rightOffset: container.right - r.right,
 					fontSize: parseFloat(cs.fontSize)
 				};
 			});
@@ -104,7 +105,7 @@ test.describe('the home showcase and about heading', () => {
 
 test.describe('the catalog filters', () => {
 	test('categories partition the catalog cleanly', async ({ page }) => {
-		await page.goto('/catalog');
+		await page.goto('/');
 		const total = await page.getByTestId('catalog-list').locator('article').count();
 		expect(total).toBe(2);
 
@@ -122,7 +123,7 @@ test.describe('the catalog filters', () => {
 
 	test('separates its controls from its panel consistently across themes', async ({ page }) => {
 		for (const theme of THEMES) {
-			await page.goto('/catalog');
+			await page.goto('/');
 			await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);
 			await page.reload();
 
@@ -137,7 +138,7 @@ test.describe('the catalog filters', () => {
 });
 
 test.describe('the header meets the page', () => {
-	for (const path of ['/', '/catalog', '/favorites', '/cart', '/checkout'] as const) {
+	for (const path of ['/', '/about', '/favorites', '/cart'] as const) {
 		test(`the active tab lands cleanly on ${path}`, async ({ page }) => {
 			await page.setViewportSize({ width: 1280, height: 800 });
 			await page.goto(path);
@@ -147,7 +148,7 @@ test.describe('the header meets the page', () => {
 	}
 
 	test('keeps its shadow until the page scrolls', async ({ page }) => {
-		await page.goto('/catalog');
+		await page.goto('/');
 		const atTop = await page.evaluate(() =>
 			getComputedStyle(document.querySelector('.header')!)
 				.getPropertyValue('--header-shadow')
@@ -164,6 +165,24 @@ test.describe('the header meets the page', () => {
 		);
 		expect(Number(scrolled)).toBeGreaterThan(0);
 	});
+});
+
+test.describe('the page background gradients', () => {
+	for (const theme of THEMES) {
+		test(`uses a layered CSS gradient without forest image urls in theme ${theme}`, async ({
+			page
+		}) => {
+			await page.goto('/');
+			await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);
+			await page.reload();
+
+			const bg = await page.evaluate(
+				() => getComputedStyle(document.querySelector('.site-bg')!).backgroundImage
+			);
+			expect(bg).toContain('linear-gradient');
+			expect(bg).not.toContain('url(');
+		});
+	}
 });
 
 test.describe('product detail and currency preview', () => {
@@ -193,7 +212,7 @@ test.describe('product detail and currency preview', () => {
 
 test.describe('the footer aside links and single organization', () => {
 	test('points to VetCrewGames and DigitalWorkshop in the current language', async ({ page }) => {
-		await page.goto('/uk/catalog');
+		await page.goto('/uk/about');
 		await page.locator('footer').scrollIntoViewIfNeeded();
 
 		const games = page.getByTestId('footer-games-link');
@@ -227,11 +246,11 @@ test.describe('the header navigation', () => {
 test.describe('the mobile menu', () => {
 	test('distinguishes plain links, the active page, and the checkout CTA', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.goto('/catalog');
+		await page.goto('/about');
 
 		await page.getByTestId('mobile-menu-burger-btn').click();
-		await expect(page.getByTestId('nav-catalog-link')).toHaveAttribute('aria-current', 'page');
-		await expect(page.getByTestId('nav-checkout-link')).not.toHaveAttribute('aria-current', 'page');
+		await expect(page.getByTestId('nav-about-link')).toHaveAttribute('aria-current', 'page');
+		await expect(page.getByTestId('nav-cart-link')).not.toHaveAttribute('aria-current', 'page');
 	});
 });
 

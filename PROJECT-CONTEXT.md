@@ -64,12 +64,11 @@
 
 ### 4.15 Контроль розміру файлів (`OVERSIZED` ratchet)
 
-| Файл                                   | Стеля | Межа | Причина                                                                                     |
-| -------------------------------------- | ----: | ---: | ------------------------------------------------------------------------------------------- |
-| `src/lib/components/ui/Minimap.svelte` |   381 |  300 | еталонний компонент мінімапи, зберігається як цілісний порт модуля                          |
-| `src/routes/+layout.svelte`            |   334 |  400 | кореневий макет із глобальною обробкою помилок, навігацією та ледачим завантаженням модалок |
+| Файл                                   | Стеля | Межа | Причина                                                            |
+| -------------------------------------- | ----: | ---: | ------------------------------------------------------------------ |
+| `src/lib/components/ui/Minimap.svelte` |   381 |  300 | еталонний компонент мінімапи, зберігається як цілісний порт модуля |
 
-Усі нові та рефакторені компоненти (`CheckoutForm.svelte`, `CheckoutSummary.svelte`, `CheckoutReceipt.svelte`, `ProductCard.svelte`, `ProductCardMedia.svelte`, `ProductProfile.svelte`, `ProductSelectors.svelte`) вкладено в межу < 300 SLOC без додавання нового боргу в `OVERSIZED`.
+`+layout.svelte` та всі нові й рефакторені компоненти (`CheckoutForm.svelte`, `CheckoutSummary.svelte`, `CheckoutReceipt.svelte`, `ProductCard.svelte`, `ProductCardMedia.svelte`, `ProductProfile.svelte`, `ProductSelectors.svelte`) вкладено в межу < 300 SLOC без додавання нового боргу в `OVERSIZED`.
 
 ### 4.16 Тема та скін за замовчуванням
 

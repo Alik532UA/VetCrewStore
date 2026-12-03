@@ -101,7 +101,7 @@
 		</div>
 	{/if}
 
-	<a href={localePath('/catalog')} class="btn btn--secondary" data-testid="back-to-catalog-link">
+	<a href={localePath('/')} class="btn btn--secondary" data-testid="back-to-catalog-link">
 		{t('product.backToCatalog')}
 	</a>
 </div>

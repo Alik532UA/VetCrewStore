@@ -1,48 +1,71 @@
 <script lang="ts">
+	import { browser } from '$app/env';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { absoluteLocale } from '#lib/config.ts';
-	import { t, tFormat, type TranslationKey } from '#lib/i18n/index.ts';
+	import type { ProductFilterState } from '#lib/data/types.ts';
+	import { t, tPlural } from '#lib/i18n/index.ts';
 	import { HTML_LANG } from '#lib/i18n/locales.ts';
-	import { settings, type Locale } from '#lib/services/settings.svelte.ts';
-	import { localePath, withBase } from '#lib/utils/withBase.ts';
+	import { productService } from '#lib/services/products.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import FilterBar from '#lib/components/FilterBar.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import ProductCard from '#lib/components/product/ProductCard.svelte';
-	import Button from '#lib/components/ui/Button.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
-	let { data } = $props();
+	const filters = $derived<ProductFilterState>(
+		browser
+			? {
+					category: page.url.searchParams.get('category') ?? '',
+					size: page.url.searchParams.get('size') ?? '',
+					search: page.url.searchParams.get('q') ?? ''
+				}
+			: { category: '', size: '', search: '' }
+	);
 
-	const countries: {
-		flag: string;
-		nameKey: TranslationKey;
-		locale: Locale;
-		language: string;
-		width: number;
-		height: number;
-	}[] = [
-		{
-			flag: 'uk',
-			nameKey: 'country.ua',
-			locale: 'uk',
-			language: 'Українська',
-			width: 3,
-			height: 2
-		},
-		{ flag: 'de', nameKey: 'country.de', locale: 'de', language: 'Deutsch', width: 5, height: 3 },
-		{ flag: 'at', nameKey: 'country.at', locale: 'de', language: 'Deutsch', width: 3, height: 2 },
-		{ flag: 'nl', nameKey: 'country.nl', locale: 'nl', language: 'Nederlands', width: 3, height: 2 }
-	];
+	const filteredProducts = $derived(productService.getFiltered(filters));
+	const isCompactFilter = $derived(productService.allSummaries.length <= 4);
 
-	const website = $derived({
+	function handleFilterChange(next: ProductFilterState) {
+		const parts: string[] = [];
+		if (next.category) parts.push(`category=${encodeURIComponent(next.category)}`);
+		if (next.size) parts.push(`size=${encodeURIComponent(next.size)}`);
+		if (next.search) parts.push(`q=${encodeURIComponent(next.search)}`);
+		const query = parts.join('&');
+		const target = query ? `${localePath('/')}?${query}` : localePath('/');
+		goto(target, { replace: true, reset: false });
+	}
+
+	const storefrontJsonLd = $derived({
 		'@context': 'https://schema.org',
-		'@type': 'WebSite',
-		name: t('app.title'),
-		url: absoluteLocale('/', settings.locale),
-		inLanguage: HTML_LANG[settings.locale],
-		description: t('meta.home.description')
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				name: t('app.title'),
+				url: absoluteLocale('/', settings.locale),
+				inLanguage: HTML_LANG[settings.locale],
+				description: t('meta.home.description')
+			},
+			{
+				'@type': 'ItemList',
+				numberOfItems: productService.allSummaries.length,
+				itemListElement: productService.allSummaries.map((p, index) => ({
+					'@type': 'ListItem',
+					position: index + 1,
+					url: absoluteLocale(`/product/${p.slug}`, settings.locale),
+					name: p.name[settings.locale]
+				}))
+			}
+		]
 	});
 </script>
 
-<PageMeta title={t('app.title.full')} description={t('meta.home.description')} jsonLd={website} />
+<PageMeta
+	title={t('app.title.full')}
+	description={t('meta.home.description')}
+	jsonLd={storefrontJsonLd}
+/>
 
 <section class="store-hero">
 	<div class="container store-hero__inner">
@@ -52,107 +75,35 @@
 		</span>
 		<h1 class="store-hero__title">{t('hero.title')}</h1>
 		<p class="store-hero__subtitle">{t('hero.subtitle')}</p>
+		<p class="store-hero__stats" data-testid="catalog-stats-count-badge">
+			<strong>{filteredProducts.length}</strong>
+			<span>{tPlural('catalog.count', filteredProducts.length)}</span>
+		</p>
 	</div>
 </section>
 
 <section class="showcase section">
 	<div class="container">
-		<div class="grid grid--2 showcase__grid" data-testid="home-showcase-list">
-			{#each data.products as product, i (product.slug)}
-				<ProductCard {product} variant="showcase" priority={i === 0} />
-			{/each}
-		</div>
+		<FilterBar
+			category={filters.category}
+			size={filters.size}
+			search={filters.search}
+			compact={isCompactFilter}
+			onchange={handleFilterChange}
+		/>
 
-		<div class="showcase__footer">
-			<Button
-				href={localePath('/catalog')}
-				variant="primary"
-				size="lg"
-				data-testid="featured-catalog-link"
-			>
-				<Icon name="shirt" size="1.2rem" />
-				<span>{t('featured.browseCatalog')}</span>
-			</Button>
-			<Button
-				href={localePath('/checkout')}
-				variant="secondary"
-				size="lg"
-				data-testid="featured-checkout-link"
-			>
-				<Icon name="shopping-bag" size="1.2rem" />
-				<span>{t('nav.checkout')}</span>
-			</Button>
-		</div>
-	</div>
-</section>
-
-<section class="about section" id="about">
-	<div class="container container--narrow">
-		<div class="about__card glass-card">
-			<h2 class="section__title">{t('about.title')}</h2>
-			<p class="section__subtitle">{t('about.subtitle')}</p>
-
-			<div class="about__content">
-				<div class="about__text-item">
-					<div class="about__text-icon"><Icon name="heart" size="1.2rem" /></div>
-					<p>{t('about.p1')}</p>
-				</div>
-				<div class="about__text-item">
-					<div class="about__text-icon"><Icon name="shirt" size="1.2rem" /></div>
-					<p>{t('about.p2')}</p>
-				</div>
-				<div class="about__text-item">
-					<div class="about__text-icon"><Icon name="paw" size="1.2rem" /></div>
-					<p>{t('about.p3')}</p>
-				</div>
-				<div class="about__text-item">
-					<div class="about__text-icon"><Icon name="globe" size="1.2rem" /></div>
-					<p>{t('about.p4')}</p>
-				</div>
+		{#if filteredProducts.length > 0}
+			<div class="grid grid--2 showcase__grid" data-testid="catalog-list">
+				{#each filteredProducts as product, i (product.slug)}
+					<ProductCard {product} variant="showcase" priority={i === 0} />
+				{/each}
 			</div>
-		</div>
-
-		<div class="about__note glass-card">
-			<div class="about__note-visual">
-				<div class="about__flags">
-					{#each countries as country (country.flag)}
-						<a
-							class="about__flag-wrapper"
-							href={localePath('/', country.locale)}
-							hreflang={country.locale}
-							aria-label={tFormat('a11y.switchLanguage', { language: country.language })}
-							onclick={() => settings.setLocale(country.locale)}
-							data-sveltekit-reset="false"
-							data-testid="about-flag-{country.flag}-link"
-						>
-							<img
-								src={withBase(`/images/flags/${country.flag}.svg`)}
-								alt={t(country.nameKey)}
-								class="about__flag"
-								width={country.width}
-								height={country.height}
-								loading="lazy"
-								decoding="async"
-							/>
-						</a>
-					{/each}
-				</div>
+		{:else}
+			<div class="no-results glass-card" data-testid="catalog-no-results-message">
+				<Icon name="shirt" size="3.5rem" />
+				<p>{t('filter.noResults')}</p>
 			</div>
-			<div class="about__note-content">
-				<h3 class="about__note-title">
-					<Icon name="package" size="1.2rem" />
-					{t('about.note.title')}
-				</h3>
-				<p class="about__countries-main">{t('about.countries.text')}</p>
-				<p class="about__note-text">{t('about.countries.expanding')}</p>
-				<div class="about__thanks-wrapper">
-					<span class="about__thanks-heart">
-						<Icon name="heart-filled" size="1rem" class="text-danger" />
-					</span>
-					<p class="about__thanks"><strong>{t('about.thanks')}</strong></p>
-				</div>
-			</div>
-		</div>
+		{/if}
 	</div>
 </section>
 
@@ -197,8 +148,20 @@
 		line-height: 1.5;
 	}
 
+	.store-hero__stats {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+		margin: 0;
+		padding: 4px 14px;
+		border-radius: var(--radius-full);
+		background: rgba(0, 0, 0, 0.22);
+		font-size: 0.95rem;
+	}
+
 	.showcase {
 		padding-top: var(--space-2xl);
+		min-height: 45dvh;
 	}
 
 	.showcase__grid {
@@ -207,151 +170,20 @@
 		gap: var(--space-xl);
 	}
 
-	.showcase__footer {
-		margin-top: var(--space-2xl);
-		display: flex;
-		justify-content: center;
-		gap: var(--space-md);
-		flex-wrap: wrap;
-	}
-
-	.about {
-		position: relative;
-		padding: var(--space-3xl) 0;
-	}
-
-	.about__card {
-		position: relative;
-		container-type: inline-size;
-		padding: var(--space-3xl);
-		margin-bottom: var(--space-xl);
-	}
-
-	.about .section__title {
-		margin-top: 0;
-		white-space: nowrap;
-		max-width: 100%;
-		display: block;
-		width: fit-content;
-		margin-left: auto;
-		margin-right: auto;
-		font-size: clamp(0.85rem, 5cqi, 2.3rem);
-	}
-
-	.about__content {
-		display: grid;
-		gap: var(--space-lg);
-	}
-
-	.about__text-item {
-		display: flex;
-		gap: var(--space-md);
-		align-items: flex-start;
-	}
-
-	.about__text-icon {
-		margin-top: 4px;
-		color: var(--color-primary);
-		flex-shrink: 0;
-	}
-
-	.about__text-item p {
-		font-size: 1.06rem;
-		line-height: 1.6;
-		color: var(--color-text);
-		margin: 0;
-	}
-
-	.about__note {
-		display: flex;
-		gap: var(--space-xl);
-		padding: var(--space-xl);
-		align-items: center;
-	}
-
-	.about__note-visual {
-		flex-shrink: 0;
-	}
-
-	.about__flags {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px;
-		width: 110px;
-	}
-
-	.about__flag-wrapper {
-		display: block;
-		overflow: hidden;
-		border-radius: 4px;
-		box-shadow: var(--shadow-sm);
-		transition: transform var(--transition-fast);
-	}
-
-	.about__flag-wrapper:hover {
-		transform: scale(1.1) rotate(5deg);
-	}
-
-	.about__flag {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
-
-	.about__note-content {
+	.no-results {
+		max-width: 520px;
+		margin: 0 auto;
+		padding: var(--space-3xl) var(--space-xl);
+		text-align: center;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
-	}
-
-	.about__note-title {
-		display: flex;
 		align-items: center;
-		gap: var(--space-xs);
-		color: var(--color-primary-on-surface);
-		font-size: 1.1rem;
+		gap: var(--space-md);
+	}
+
+	.no-results p {
 		margin: 0;
-	}
-
-	.about__countries-main {
-		font-weight: 800;
-		font-size: 1.15rem;
-		color: var(--color-text);
-		margin: 0;
-	}
-
-	.about__note-text {
-		color: var(--color-text-muted);
-		font-size: 0.95rem;
-		margin: 0;
-	}
-
-	.about__thanks-wrapper {
-		display: flex;
-		align-items: center;
-		gap: var(--space-xs);
-		margin-top: var(--space-xs);
-	}
-
-	.about__thanks {
-		color: var(--color-primary-on-surface);
-		margin: 0;
-	}
-
-	@media (max-width: 768px) {
-		.about__note {
-			flex-direction: column;
-			text-align: center;
-		}
-
-		.about__card {
-			padding: var(--space-xl);
-		}
-	}
-
-	@media (max-width: 400px) {
-		.about__card {
-			padding: var(--space-md);
-		}
+		font-size: 1.05rem;
+		font-weight: 600;
 	}
 </style>

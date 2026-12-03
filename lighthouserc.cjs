@@ -136,11 +136,10 @@ const HIDDEN_SEO_CEILING = 0.63;
  */
 const PAGES = [
 	'/',
-	'/catalog',
+	'/about',
 	'/product/butterfly-tshirt',
 	'/favorites',
 	'/cart',
-	'/checkout',
 	'/de',
 	...HIDDEN_ROUTES
 ];

@@ -22,23 +22,23 @@ export const homeChecks: readonly BetaCheck[] = [
 	},
 	{
 		id: 'home_3',
-		category: { uk: 'Перехід', en: 'Navigation' },
+		category: { uk: 'Фільтри', en: 'Filters' },
 		text: {
-			uk: 'Натисніть «Перейти в каталог». Мусить відкритися сторінка каталогу з фільтрами.',
-			en: 'Press «Browse Catalog». The catalog page with filters must open.'
+			uk: 'Натисніть фільтр категорії «Футболки» на головній вітрині. У списку мусить лишитися лише футболка, а світшот — зникнути.',
+			en: 'Press the «T-Shirts» category filter on the home storefront. Only the t-shirt must remain and the sweatshirt must disappear.'
 		},
-		testid: 'featured-catalog-link',
+		testid: 'filter-category-tshirts-btn',
 		coverage: 'covered',
 		test: 'tests/journey.spec.ts'
 	},
 	{
 		id: 'home_4',
-		category: { uk: 'Про нас', en: 'About' },
+		category: { uk: 'Фільтри', en: 'Filters' },
 		text: {
-			uk: 'Прокрутіть до секції про магазин. Чотири прапори мусять бути кольоровими картинками однакового розміру, а не смужками.',
-			en: 'Scroll to the about section. The four flags must be colour images of the same size, not thin strips.'
+			uk: 'Натисніть «Усі» у фільтрі категорій, щоб повернути повний список товарів і перевірити, що в URL не лишилося зайвих параметрів.',
+			en: 'Press «All» in the category filter to restore the full product list and verify no stale filter parameter remains in the URL.'
 		},
-		coverage: 'covered',
-		test: 'tests/ui.spec.ts'
+		testid: 'filter-category-all-btn',
+		coverage: 'manual'
 	}
 ];

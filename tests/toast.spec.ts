@@ -7,7 +7,7 @@ import { expect, test } from './fixtures';
  */
 
 async function triggerEmailToast(page: import('@playwright/test').Page) {
-	await page.goto('/checkout?stand=messengers');
+	await page.goto('/cart?stand=messengers');
 	const org = page.getByTestId('footer-org-vetcrew-link');
 	await org.scrollIntoViewIfNeeded();
 	await org.hover();
@@ -26,7 +26,7 @@ test('clicking the store email copies it and offers to open the mail app', async
 	await expect(toast).toContainText('vet.crew.cooperation@gmail.com');
 	await expect(page.getByTestId('toast-action-btn')).toBeVisible();
 
-	await expect(page).toHaveURL(/\/checkout\?stand=messengers$/);
+	await expect(page).toHaveURL(/\/cart\?stand=messengers$/);
 
 	const clipboard = await page.evaluate(() => navigator.clipboard.readText());
 	expect(clipboard).toBe('vet.crew.cooperation@gmail.com');

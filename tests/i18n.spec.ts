@@ -24,34 +24,34 @@ test('switching language keeps the page and carries into later links', async ({ 
 test('the site chrome is in the same language as the page', async ({ page }) => {
 	for (const [path, expected] of [
 		['/uk', 'uk'],
-		['/de/catalog', 'de'],
-		['/nl/checkout', 'nl'],
+		['/de/about', 'de'],
+		['/nl/cart', 'nl'],
 		['/favorites', 'en']
 	] as const) {
 		await page.goto(path);
 
 		expect(await page.getAttribute('html', 'lang')).toBe(expected);
 
-		const catalogLabel = await page.evaluate(() => {
+		const aboutLabel = await page.evaluate(() => {
 			return (
 				document
-					.querySelector('[data-testid="nav-catalog-link"] .header__link-label')
+					.querySelector('[data-testid="nav-about-link"] .header__link-label')
 					?.textContent?.trim() ?? ''
 			);
 		});
 
 		const byLanguage: Record<string, string> = {
-			en: 'Catalog',
-			uk: 'Каталог',
-			de: 'Katalog',
-			nl: 'Catalogus'
+			en: 'About',
+			uk: 'Про нас',
+			de: 'Über uns',
+			nl: 'Over ons'
 		};
-		expect(catalogLabel).toBe(byLanguage[expected]);
+		expect(aboutLabel).toBe(byLanguage[expected]);
 	}
 });
 
 test('each language declares the others', async ({ page }) => {
-	await page.goto('/uk/catalog');
+	await page.goto('/uk/about');
 
 	const alternates = await page.$$eval('link[rel="alternate"]', (links) =>
 		links.map((l) => ({ lang: l.getAttribute('hreflang'), href: l.getAttribute('href') }))

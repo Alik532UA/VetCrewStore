@@ -8,13 +8,12 @@ import { expect, test } from './fixtures';
 
 const PAGES = [
 	'/',
-	'/catalog',
+	'/about',
 	'/product/butterfly-tshirt',
 	'/favorites',
 	'/cart',
-	'/checkout',
 	'/uk',
-	'/uk/catalog',
+	'/uk/about',
 	'/beta-test-checklists'
 ];
 
@@ -40,7 +39,7 @@ for (const path of PAGES) {
 }
 
 test('every interactive element can be reached by a stable locator', async ({ page }) => {
-	await page.goto('/catalog');
+	await page.goto('/');
 	await page.waitForLoadState('networkidle');
 
 	// A control with neither an accessible name nor a testid cannot be targeted in a

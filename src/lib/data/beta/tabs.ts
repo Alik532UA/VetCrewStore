@@ -1,7 +1,6 @@
 import type { BetaTab } from './types';
+import { aboutChecks } from './checks/about';
 import { cartChecks } from './checks/cart';
-import { catalogChecks } from './checks/catalog';
-import { checkoutChecks } from './checks/checkout';
 import { commonChecks } from './checks/common';
 import { favoriteChecks } from './checks/favorites';
 import { homeChecks } from './checks/home';
@@ -21,10 +20,10 @@ export const BETA_TABS: readonly BetaTab[] = [
 		checks: homeChecks
 	},
 	{
-		id: 'catalog',
-		title: { uk: 'Каталог', en: 'Catalog' },
-		routes: ['/catalog'],
-		checks: catalogChecks
+		id: 'about',
+		title: { uk: 'Про нас', en: 'About' },
+		routes: ['/about'],
+		checks: aboutChecks
 	},
 	{
 		id: 'product',
@@ -43,12 +42,6 @@ export const BETA_TABS: readonly BetaTab[] = [
 		title: { uk: 'Кошик', en: 'Cart' },
 		routes: ['/cart'],
 		checks: cartChecks
-	},
-	{
-		id: 'checkout',
-		title: { uk: 'Замовлення', en: 'Checkout' },
-		routes: ['/checkout'],
-		checks: checkoutChecks
 	}
 ];
 
