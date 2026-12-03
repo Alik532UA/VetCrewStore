@@ -143,7 +143,8 @@
 		width: 28px;
 		height: 28px;
 		border-radius: var(--radius-full);
-		border: 2px solid var(--color-border);
+		border: 2px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 		transition:
 			transform var(--transition-fast),
 			box-shadow var(--transition-fast);

@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import { absoluteLocale } from '#lib/config.ts';
 	import type { ProductFilterState } from '#lib/data/types.ts';
-	import { t, tPlural } from '#lib/i18n/index.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { HTML_LANG } from '#lib/i18n/locales.ts';
 	import { productService } from '#lib/services/products.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
@@ -25,7 +25,9 @@
 	);
 
 	const filteredProducts = $derived(productService.getFiltered(filters));
-	const isCompactFilter = $derived(productService.allSummaries.length <= 4);
+	// Тимчасово приховуємо панель фільтрів, доки в каталозі не більше 7 товарів —
+	// при малому асортименті фільтр лише займає місце; щойно товарів стане > 7, він з'явиться автоматично.
+	const showFilters = $derived(productService.allSummaries.length > 7);
 
 	function handleFilterChange(next: ProductFilterState) {
 		const parts: string[] = [];
@@ -75,22 +77,19 @@
 		</span>
 		<h1 class="store-hero__title">{t('hero.title')}</h1>
 		<p class="store-hero__subtitle">{t('hero.subtitle')}</p>
-		<p class="store-hero__stats" data-testid="catalog-stats-count-badge">
-			<strong>{filteredProducts.length}</strong>
-			<span>{tPlural('catalog.count', filteredProducts.length)}</span>
-		</p>
 	</div>
 </section>
 
 <section class="showcase section">
 	<div class="container">
-		<FilterBar
-			category={filters.category}
-			size={filters.size}
-			search={filters.search}
-			compact={isCompactFilter}
-			onchange={handleFilterChange}
-		/>
+		{#if showFilters}
+			<FilterBar
+				category={filters.category}
+				size={filters.size}
+				search={filters.search}
+				onchange={handleFilterChange}
+			/>
+		{/if}
 
 		{#if filteredProducts.length > 0}
 			<div class="grid grid--2 showcase__grid" data-testid="catalog-list">
@@ -111,7 +110,7 @@
 	.store-hero {
 		background: var(--store-hero);
 		color: #ffffff;
-		padding: var(--space-2xl) 0;
+		padding: var(--space-lg) 0;
 		text-align: center;
 	}
 
@@ -119,7 +118,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--space-sm);
 	}
 
 	.store-hero__badge {
@@ -146,17 +145,6 @@
 		max-width: 58ch;
 		font-size: 1.1rem;
 		line-height: 1.5;
-	}
-
-	.store-hero__stats {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 6px;
-		margin: 0;
-		padding: 4px 14px;
-		border-radius: var(--radius-full);
-		background: rgba(0, 0, 0, 0.22);
-		font-size: 0.95rem;
 	}
 
 	.showcase {
