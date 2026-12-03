@@ -109,7 +109,6 @@ export const nl = {
 	'checkout.copyReceipt': 'Bestelgegevens kopiëren',
 	'checkout.receiptCopied': 'Bestelgegevens gekopieerd naar klembord',
 	'checkout.newOrder': 'Nieuwe bestelling maken',
-	'footer.openSite': 'Site openen',
 	'footer.play': 'Spelen',
 	'footer.orderSite': 'Website bestellen',
 	'contact.emailCopied': 'E-mailadres gekopieerd',

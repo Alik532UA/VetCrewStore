@@ -82,24 +82,5 @@
 			align-items: stretch;
 			gap: var(--space-sm);
 		}
-
-		/*
-		 * While the accounts panel is open, the rest of the menu steps back.
-		 *
-		 * The panel opens over a screen full of links and controls, and everything
-		 * competed with it for attention. Dimming rather than blurring: a backdrop would
-		 * have to be a fixed element, and .header carries a backdrop-filter, which makes
-		 * it the containing block for anything fixed inside — the overlay would cover the
-		 * header and nothing else.
-		 *
-		 * :global around every class it reaches for, since all three belong to child
-		 * components and Svelte would otherwise prune the rule as unused.
-		 */
-		.header__nav:has(:global(.org-logos--revealing)) :global(.header__link),
-		.header__nav:has(:global(.org-logos--revealing)) :global(.header__controls),
-		.header__nav:has(:global(.org-logos--revealing)) :global(.header__nav-projects) {
-			opacity: 0.5;
-			transition: opacity var(--transition-normal);
-		}
 	}
 </style>

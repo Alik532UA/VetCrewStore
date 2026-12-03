@@ -95,10 +95,9 @@
 	}
 
 	.footer__orgs {
-		--org-logos-size: 80px;
-		--org-logos-gap: var(--space-4xl);
-		min-height: 100px;
-		padding: var(--space-2xl) 0;
+		--org-logos-size: 64px;
+		--org-logos-gap: var(--space-xl);
+		padding: 0;
 	}
 
 	.footer__content {
@@ -107,7 +106,7 @@
 		-webkit-backdrop-filter: blur(var(--glass-blur));
 		backdrop-filter: blur(var(--glass-blur));
 		color: var(--color-text);
-		padding: var(--space-xl) 0;
+		padding: var(--space-lg) 0;
 	}
 
 	/*
@@ -206,35 +205,25 @@
 	}
 
 	@media (max-width: 700px) {
-		/*
-		 * One at each edge rather than stacked in the corner.
-		 *
-		 * Two 44px targets in a column need 96px of footer to sit beside, which is height
-		 * this footer was spending on nothing else. Side by side they fit in the row the
-		 * logos already occupy.
-		 */
-		.footer__aside {
-			left: var(--space-sm);
-			right: var(--space-sm);
-			flex-direction: row;
-			justify-content: space-between;
+		.footer__content {
+			display: flex;
+			flex-direction: column-reverse;
+			align-items: center;
+			gap: var(--space-md);
+			padding: var(--space-md) 0;
 		}
 
-		/*
-		 * Under the button, not beside it — and pinned to the edge the button stands on.
-		 *
-		 * The two buttons now sit at opposite edges of the footer, so a label opening
-		 * sideways from the right-hand one ran off the page. That is not merely clipped:
-		 * it widened the document, and everything else — the back-to-top button included —
-		 * shifted with it.
-		 *
-		 * Centring under the button would put half the label past the same edge, so each
-		 * one is anchored to its own side instead: the left button's label starts where
-		 * the button starts, the right button's ends where the button ends.
-		 */
+		.footer__aside {
+			position: static;
+			transform: none;
+			flex-direction: row;
+			justify-content: center;
+			gap: var(--space-md);
+		}
+
 		.footer__aside-label {
-			top: calc(100% + var(--space-xs));
-			bottom: auto;
+			top: auto;
+			bottom: calc(100% + var(--space-xs));
 			left: 0;
 			right: auto;
 		}
@@ -244,15 +233,9 @@
 			right: 0;
 		}
 
-		.footer__content {
-			padding: var(--space-lg) 0;
-		}
-
 		.footer__orgs {
-			--org-logos-size: 60px;
-			--org-logos-gap: var(--space-xl);
-			min-height: 0;
-			padding: var(--space-md) 0;
+			--org-logos-size: 56px;
+			--org-logos-gap: var(--space-md);
 		}
 	}
 
@@ -284,22 +267,5 @@
 		.footer__aside .footer__aside-label {
 			transition: opacity var(--transition-slow);
 		}
-	}
-
-	/*
-	 * Whenever a logo is showing its accounts, the rest of the footer steps back.
-	 *
-	 * Two selectors for the two states: a tap sets a class on the component, a hover sets
-	 * nothing at all. :global around both, since neither class is this component's and
-	 * Svelte would otherwise prune the rule as unused; :has rather than reaching in for
-	 * the class, because "is that component showing anything" is a question about what is
-	 * on screen, not about how it is built.
-	 *
-	 * Last in the file on purpose: it has the same specificity as the resting weight set
-	 * inside the media block above, so source order is what decides.
-	 */
-	.footer__content:has(:global(.org-logos--revealing)) .footer__aside .footer__aside-link,
-	.footer__content:has(:global(.org-logos__item:hover)) .footer__aside .footer__aside-link {
-		opacity: 0.5;
 	}
 </style>

@@ -66,8 +66,8 @@
 		}
 
 		.header__nav-orgs {
-			--org-logos-size: 68px;
-			--org-logos-gap: var(--space-2xl);
+			--org-logos-size: 56px;
+			--org-logos-gap: var(--space-md);
 		}
 
 		/* Stacked, full width. Side by side they were two short pills adrift in a wide

@@ -109,7 +109,6 @@ export const de = {
 	'checkout.copyReceipt': 'Bestelldaten kopieren',
 	'checkout.receiptCopied': 'Bestelldaten in die Zwischenablage kopiert',
 	'checkout.newOrder': 'Neue Bestellung erstellen',
-	'footer.openSite': 'Website öffnen',
 	'footer.play': 'Spielen',
 	'footer.orderSite': 'Website bestellen',
 	'contact.emailCopied': 'E-Mail kopiert',

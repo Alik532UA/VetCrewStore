@@ -70,8 +70,8 @@ export const commonChecks: readonly BetaCheck[] = [
 		id: 'common_7',
 		category: { uk: 'Пошта', en: 'Email' },
 		text: {
-			uk: 'У підвалі натисніть логотип Vet Crew, щоб розкрити акаунти, і натисніть пошту. Мусить з’явитися сповіщення з кнопкою «Відкрити поштовий клієнт», а адреса — потрапити в буфер обміну.',
-			en: 'In the footer, press the Vet Crew logo to reveal its accounts, then press mail. A toast must appear with «Open mail client», and the address must be copied to the clipboard.'
+			uk: 'У підвалі натисніть іконку пошти поруч із логотипом Vet Crew. Мусить з’явитися сповіщення з кнопкою «Відкрити поштовий клієнт», а адреса — потрапити в буфер обміну.',
+			en: 'In the footer, press the mail icon beside the Vet Crew logo. A toast must appear with «Open mail client», and the address must be copied to the clipboard.'
 		},
 		testid: 'footer-org-vetcrew-mail-link',
 		coverage: 'manual'

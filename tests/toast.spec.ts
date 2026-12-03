@@ -8,10 +8,9 @@ import { expect, test } from './fixtures';
 
 async function triggerEmailToast(page: import('@playwright/test').Page) {
 	await page.goto('/cart?stand=messengers');
-	const org = page.getByTestId('footer-org-vetcrew-link');
-	await org.scrollIntoViewIfNeeded();
-	await org.hover();
-	await page.getByTestId('footer-org-vetcrew-mail-link').click();
+	const mail = page.getByTestId('footer-org-vetcrew-mail-link');
+	await mail.scrollIntoViewIfNeeded();
+	await mail.click();
 }
 
 test('clicking the store email copies it and offers to open the mail app', async ({

@@ -226,6 +226,24 @@ test.describe('the footer aside links and single organization', () => {
 		const logos = page.locator('footer .org-logos__img');
 		await expect(logos).toHaveCount(1);
 	});
+
+	test('shows social links immediately without hover and keeps footer compact', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto('/');
+		const content = page.locator('.footer__content');
+		await content.scrollIntoViewIfNeeded();
+
+		const socials = page.locator('footer .org-logos__social');
+		await expect(socials).toHaveCount(5);
+		for (const social of await socials.all()) {
+			await expect(social).toBeVisible();
+		}
+
+		const height = await content.evaluate((el) => Math.round(el.getBoundingClientRect().height));
+		expect(height).toBeLessThanOrEqual(140);
+	});
 });
 
 test.describe('the header navigation', () => {

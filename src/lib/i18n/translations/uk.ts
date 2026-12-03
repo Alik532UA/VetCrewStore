@@ -109,7 +109,6 @@ export const uk = {
 	'checkout.copyReceipt': 'Скопіювати деталі замовлення',
 	'checkout.receiptCopied': 'Деталі замовлення скопійовано',
 	'checkout.newOrder': 'Створити нове замовлення',
-	'footer.openSite': 'Відкрити сайт',
 	'footer.play': 'Грати',
 	'footer.orderSite': 'Замовити сайт',
 	'contact.emailCopied': 'Адресу скопійовано',

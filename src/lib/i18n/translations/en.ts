@@ -109,7 +109,6 @@ export const en = {
 	'checkout.copyReceipt': 'Copy order details',
 	'checkout.receiptCopied': 'Order details copied to clipboard',
 	'checkout.newOrder': 'Create another order',
-	'footer.openSite': 'Open site',
 	'footer.play': 'Play',
 	'footer.orderSite': 'Order a site',
 	'contact.emailCopied': 'Email copied',
