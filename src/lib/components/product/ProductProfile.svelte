@@ -17,8 +17,10 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import PriceTag from '#lib/components/ui/PriceTag.svelte';
 	import ProductActions from './ProductActions.svelte';
+	import ProductDescription from './ProductDescription.svelte';
 	import ProductFavoriteButton from './ProductFavoriteButton.svelte';
 	import ProductSelectors from './ProductSelectors.svelte';
+	import ProductSizeModal from './ProductSizeModal.svelte';
 	import ProductSpecs from './ProductSpecs.svelte';
 
 	let { product }: { product: ProductDetail } = $props();
@@ -179,72 +181,23 @@
 
 				<ProductSpecs {product} />
 
-				<div class="detail__copy glass-card">
-					<h2>{t('product.aboutItem')}</h2>
-					{#each product.description[settings.locale] as paragraph, i (i)}
-						<p>{paragraph}</p>
-					{/each}
-
-					<h3>{t('product.careTitle')}</h3>
-					<ul>
-						{#each product.care[settings.locale] as line, i (i)}
-							<li>{line}</li>
-						{/each}
-					</ul>
-				</div>
+				<ProductDescription {product} />
 			</div>
 		</div>
 	</div>
 </section>
 
-{#if sizeModalOpen}
-	<div
-		class="size-modal-backdrop"
-		role="dialog"
-		aria-modal="true"
-		aria-label={t('product.selectSize')}
-		tabindex="-1"
-		data-testid="size-prompt-modal"
-		onclick={(e) => {
-			if (e.target === e.currentTarget) sizeModalOpen = false;
-		}}
-		onkeydown={(e) => {
-			if (e.key === 'Escape') sizeModalOpen = false;
-		}}
-	>
-		<div class="size-modal glass-card">
-			<div class="size-modal__head">
-				<h2 class="size-modal__title">{t('product.selectSize')}</h2>
-				<button
-					type="button"
-					class="size-modal__close"
-					aria-label="Close"
-					data-testid="size-prompt-close-btn"
-					onclick={() => (sizeModalOpen = false)}
-				>
-					<Icon name="close" size="1.1rem" />
-				</button>
-			</div>
-			<div class="size-modal__grid">
-				{#each product.sizes as s (s)}
-					<button
-						type="button"
-						class="size-modal__btn"
-						data-testid="size-prompt-{s.toLowerCase()}-btn"
-						onclick={() => {
-							selectedSize = s;
-							sizeModalOpen = false;
-							if (pendingAction === 'buy') handleBuyNow();
-							else handleAddToCart();
-						}}
-					>
-						{s}
-					</button>
-				{/each}
-			</div>
-		</div>
-	</div>
-{/if}
+<ProductSizeModal
+	open={sizeModalOpen}
+	sizes={product.sizes}
+	onClose={() => (sizeModalOpen = false)}
+	onSelect={(size) => {
+		selectedSize = size;
+		sizeModalOpen = false;
+		if (pendingAction === 'buy') handleBuyNow();
+		else handleAddToCart();
+	}}
+/>
 
 <style>
 	.stock-status-banner {
@@ -345,30 +298,6 @@
 		color: var(--color-text-muted);
 	}
 
-	.detail__copy {
-		padding: var(--space-xl);
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-	}
-
-	.detail__copy h2,
-	.detail__copy h3 {
-		margin: 0;
-		font-family: var(--font-accent);
-	}
-
-	.detail__copy p,
-	.detail__copy ul {
-		margin: 0;
-		line-height: 1.65;
-		color: var(--color-text);
-	}
-
-	.detail__copy ul {
-		padding-left: 1.2rem;
-	}
-
 	@media (max-width: 768px) {
 		.detail__layout {
 			grid-template-columns: minmax(0, 1fr);
@@ -377,74 +306,5 @@
 		.detail__image-area {
 			position: static;
 		}
-	}
-	.size-modal-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 60;
-		background: rgba(15, 23, 42, 0.55);
-		backdrop-filter: blur(4px);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: var(--space-md);
-	}
-
-	.size-modal {
-		width: 100%;
-		max-width: 360px;
-		padding: var(--space-lg);
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-		background: var(--color-bg-card);
-	}
-
-	.size-modal__head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.size-modal__title {
-		font-size: 1.1rem;
-		font-weight: 800;
-	}
-
-	.size-modal__close {
-		width: 44px;
-		height: 44px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: var(--radius-full);
-		background: transparent;
-		color: var(--color-text);
-		cursor: pointer;
-	}
-
-	.size-modal__grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--space-sm);
-	}
-
-	.size-modal__btn {
-		min-height: 44px;
-		border-radius: var(--radius-md);
-		border: 1.5px solid var(--color-border);
-		background: var(--control-surface);
-		color: var(--color-text);
-		font-weight: 700;
-		cursor: pointer;
-		transition:
-			background var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.size-modal__btn:hover {
-		background: var(--color-primary);
-		border-color: var(--color-primary);
-		color: var(--color-text-on-accent);
 	}
 </style>
