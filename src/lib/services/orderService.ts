@@ -1,8 +1,65 @@
-import type { OrderPayload, OrderReceipt } from '#lib/data/types.ts';
+import {
+	CLOTHING_SIZES,
+	PRODUCT_COLORS,
+	type OrderCustomer,
+	type OrderItem,
+	type OrderPayload,
+	type OrderReceipt
+} from '#lib/data/types.ts';
 import { logService } from '#lib/services/logService.svelte.ts';
 import { storage } from '#lib/services/storage.ts';
 
 const LAST_RECEIPT_KEY = 'last_order_receipt';
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isOrderItem(value: unknown): value is OrderItem {
+	if (!isRecord(value)) return false;
+	return (
+		typeof value.slug === 'string' &&
+		typeof value.sku === 'string' &&
+		typeof value.name === 'string' &&
+		typeof value.size === 'string' &&
+		(CLOTHING_SIZES as readonly string[]).includes(value.size) &&
+		(value.color === undefined ||
+			(typeof value.color === 'string' &&
+				(PRODUCT_COLORS as readonly string[]).includes(value.color))) &&
+		typeof value.quantity === 'number' &&
+		Number.isInteger(value.quantity) &&
+		value.quantity > 0 &&
+		typeof value.unitPriceUsd === 'number' &&
+		Number.isFinite(value.unitPriceUsd)
+	);
+}
+
+function isOrderCustomer(value: unknown): value is OrderCustomer {
+	if (!isRecord(value)) return false;
+	return (
+		typeof value.name === 'string' &&
+		typeof value.email === 'string' &&
+		typeof value.phone === 'string' &&
+		typeof value.country === 'string' &&
+		typeof value.city === 'string' &&
+		typeof value.address === 'string' &&
+		(value.comment === undefined || typeof value.comment === 'string')
+	);
+}
+
+function isOrderReceipt(value: unknown): value is OrderReceipt {
+	if (!isRecord(value)) return false;
+	return (
+		typeof value.orderId === 'string' &&
+		(value.mode === 'stub' || value.mode === 'firebase') &&
+		typeof value.createdAt === 'string' &&
+		typeof value.subtotalUsd === 'number' &&
+		Number.isFinite(value.subtotalUsd) &&
+		Array.isArray(value.items) &&
+		value.items.every(isOrderItem) &&
+		isOrderCustomer(value.customer)
+	);
+}
 
 /**
  * Extension point for order fulfillment backends.
@@ -47,7 +104,7 @@ export async function submitOrder(payload: OrderPayload): Promise<OrderReceipt> 
 }
 
 export function getLastOrderReceipt(): OrderReceipt | null {
-	return storage.session.getJSON<OrderReceipt>(LAST_RECEIPT_KEY);
+	return storage.session.getJSON(LAST_RECEIPT_KEY, isOrderReceipt);
 }
 
 export function clearLastOrderReceipt(): void {

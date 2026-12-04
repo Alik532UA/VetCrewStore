@@ -28,6 +28,9 @@ const STORAGE_KEY = 'beta_marks';
  */
 const VOTES: readonly Vote[] = ['ok', 'fail', 'unclear', 'skip'];
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
 function normalizeVote(rawVote: unknown): Vote | null {
 	if (rawVote === 'weird') return 'unclear';
 	if (typeof rawVote === 'string' && VOTES.includes(rawVote as Vote)) return rawVote as Vote;
@@ -44,12 +47,12 @@ function normalizeVote(rawVote: unknown): Vote | null {
  * the item is gone from the list, so there is nothing left to unmark.
  */
 function readMarks(): Record<string, Mark> {
-	const raw = storage.getJSON<unknown>(STORAGE_KEY);
-	if (typeof raw !== 'object' || raw === null) return {};
+	const raw = storage.getJSON(STORAGE_KEY, isRecord);
+	if (!raw) return {};
 
 	const known = new Set(ALL_BETA_CHECKS.map((check) => check.id));
 	const out: Record<string, Mark> = {};
-	for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+	for (const [id, value] of Object.entries(raw)) {
 		if (known.has(id) && typeof value === 'object' && value !== null) {
 			const m = value as Record<string, unknown>;
 			const vote = normalizeVote(m.vote);

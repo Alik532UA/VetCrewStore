@@ -170,6 +170,7 @@ export default defineConfig({
 		// .read_for_AI/, a read-only copy of another project, and ran them as ours.
 		include: ['src/**/*.{test,spec}.{js,ts}'],
 		environment: 'node',
+		setupFiles: ['./vitest.setup.ts'],
 
 		/*
 		 * CODE-QUALITY-v8 § 6.2 — a floor under the critical logic, not over the site.

@@ -56,33 +56,44 @@
 			// [data-style], so without it border-radius: var(--radius-md) is invalid and
 			// every card, button and input renders square until hydration finishes.
 			(function () {
-				const THEMES = ['dark', 'light-green', 'orange-purple', 'winter'];
 				const STYLES = ['modern', 'minimal', 'playful'];
-				// Темні за ТЛОМ, а не за назвою: `orange-purple` має --color-bg #1a0f2e.
-				const DARK = 'dark';
-				const DARK_SCHEMES = ['dark', 'orange-purple'];
-				const LIGHT = 'light-green';
 				const root = document.documentElement;
+				const themeMeta = document.querySelector('meta[name="theme-first-frame"]');
+				const styleMeta = document.querySelector('meta[name="style-first-frame"]');
+				const scrollbarMeta = document.querySelector('meta[name="scrollbar-first-frame"]');
 
 				// The owner's choice, not the system's. See settings.svelte.ts for why this
 				// ignores prefers-color-scheme, and keep the two in step: a mismatch here
 				// changes the palette once on hydration, which is the flicker this script
 				// exists to prevent.
-				let theme = LIGHT;
+				let themeData = null;
+				let theme = null;
 				let style = 'modern';
 
-				try {
-					const savedTheme = localStorage.getItem('vetcrewstore_theme');
-					const savedStyle = localStorage.getItem('vetcrewstore_style');
+				if (themeMeta) {
+					themeData = JSON.parse(themeMeta.getAttribute('content'));
+					theme = themeData.default;
+					try {
+						const savedTheme = localStorage.getItem(themeData.key);
+						const savedStyleKey = styleMeta
+							? JSON.parse(styleMeta.getAttribute('content')).key
+							: null;
+						const savedStyle = savedStyleKey ? localStorage.getItem(savedStyleKey) : null;
 
-					theme = THEMES.includes(savedTheme) ? savedTheme : LIGHT;
-					if (STYLES.includes(savedStyle)) style = savedStyle;
-				} catch {
-					// Storage can be unavailable (private mode, blocked cookies). The defaults
-					// above still give a complete first frame, which is the whole point.
+						if (Object.prototype.hasOwnProperty.call(themeData.scheme, savedTheme)) {
+							theme = savedTheme;
+						}
+						if (STYLES.includes(savedStyle)) style = savedStyle;
+					} catch {
+						// log-exempt: storage may be unavailable before the application logger loads.
+					}
+
+					root.setAttribute('data-theme', theme);
+					const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+					if (colorSchemeMeta) {
+						colorSchemeMeta.setAttribute('content', themeData.scheme[theme]);
+					}
 				}
-
-				root.setAttribute('data-theme', theme);
 				root.setAttribute('data-style', style);
 
 				// Anything that is only correct once scripting has run hides behind this.
@@ -99,27 +110,17 @@
 				// src/lib/services/scrollbar.svelte.ts, which a script in the document head
 				// cannot import. src/lib/services/scrollbar-canon.test.ts fails if they drift.
 				try {
-					const sb = localStorage.getItem('vetcrewstore_scrollbarMode') || 'custom';
+					const scrollbarKey = scrollbarMeta
+						? JSON.parse(scrollbarMeta.getAttribute('content')).key
+						: null;
+					const sb = (scrollbarKey ? localStorage.getItem(scrollbarKey) : null) || 'custom';
 					const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 					const wide = window.matchMedia('(min-width: 1100px)').matches;
 					if (fine && (sb === 'custom' || ((sb === 'minimap' || sb === 'minimap-full') && wide))) {
 						root.classList.add('has-custom-scrollbar');
 					}
 				} catch {
-					// Same reasoning as above: without storage the native bar stays, which
-					// is a working page rather than a broken one.
-				}
-
-				const meta = document.querySelector('meta[name="color-scheme"]');
-				// `only light` для світлих тем, а не `light dark`. Android Chrome із
-				// темною темою САМОГО браузера перемальовує в темні кольори кожну
-				// сторінку, яку вважає світлою й без власної темної теми (Auto Dark
-				// Theme); `only` — документована відмова. Заміряно на пристрої в
-				// сусідньому `teatralo4ka.odesa.ua` 7 вересня 2026: зі старим
-				// значенням світлі теми виходили перефарбованими, з `only light` —
-				// ні. Правило UI-UX-v9 `UIUX-ONLY-LIGHT`.
-				if (meta) {
-					meta.setAttribute('content', DARK_SCHEMES.indexOf(theme) !== -1 ? 'dark' : 'only light');
+					// log-exempt: no logger or recoverable first-frame report exists before hydration.
 				}
 			})();
 		</script>

@@ -48,7 +48,7 @@ describe('§ 8.2 — the first-frame script duplicates the controller', () => {
 	);
 
 	it('the default mode matches in both places', () => {
-		const html = APP_HTML.match(/scrollbarMode'\)\s*\|\|\s*'([a-z-]+)'/);
+		const html = APP_HTML.match(/localStorage\.getItem\(scrollbarKey\)[\s\S]*?\|\|\s*'([a-z-]+)'/);
 		const ts = CONTROLLER.match(/mode\s*=\s*\$state<ScrollbarMode>\('([a-z-]+)'\)/);
 		expect(html?.[1], 'no default found in app.html').toBeTruthy();
 		expect(ts?.[1], 'no default found in the controller').toBeTruthy();
@@ -59,8 +59,16 @@ describe('§ 8.2 — the first-frame script duplicates the controller', () => {
 		// The controller goes through the storage facade, which prefixes for it; the
 		// inline script reaches localStorage directly and has to spell it out. A
 		// mismatch means the first frame reads a key nothing ever writes.
-		expect(APP_HTML).toContain("localStorage.getItem('vetcrewstore_scrollbarMode')");
+		expect(APP_HTML).toContain('localStorage.getItem(scrollbarKey)');
 		expect(CONTROLLER).toContain("storage.get('scrollbarMode')");
+	});
+
+	it('the first-frame script uses the prefix supplied by the rendered layout', () => {
+		expect(APP_HTML).toContain('meta[name="scrollbar-first-frame"]');
+		expect(APP_HTML).toContain('meta[name="theme-first-frame"]');
+		expect(APP_HTML).toContain('meta[name="style-first-frame"]');
+		expect(APP_HTML).toContain('localStorage.getItem(themeData.key)');
+		expect(APP_HTML).toContain('hasOwnProperty.call(themeData.scheme, savedTheme)');
 	});
 });
 

@@ -1,6 +1,6 @@
 ---
 Назва: Персональний шар канону — VetCrewStore
-Версія канону: v9
+Версія канону: v10
 Оновлено: 2026-12-03
 ---
 
@@ -29,9 +29,33 @@
 
 ## 2. Сховище
 
-- **Префікс:** `vetcrewstore_` для `localStorage`, `sessionStorage`, Cache API та IndexedDB.
+- **Префікс:** `vetcrewstore_` у production, `vetcrewstore-dev_` у development для `localStorage`, `sessionStorage`, Cache API та IndexedDB.
 - **Фасад:** `src/lib/services/storage.ts`, включно з `storage.session`.
-- **Ізоляція:** origin `alik532ua.github.io` спільний з іншими сайтами (`VetCrewGames`, `adoptananimal` тощо), тому `clear()` видаляє лише ключі з префіксом `vetcrewstore_`.
+- **Ізоляція:** origin `alik532ua.github.io` спільний з іншими сайтами (`VetCrewGames`, `adoptananimal` тощо), тому `clear()` видаляє лише ключі з префіксом поточного середовища.
+
+### Реєстр префіксів спільного origin
+
+| Проєкт               | Production           | Development              |
+| -------------------- | -------------------- | ------------------------ |
+| VetCrewEmergency     | `vetcrewemergency_`  | `vetcrewemergency-dev_`  |
+| VetCrewHospital      | `vetcrewhospital_`   | `vetcrewhospital-dev_`   |
+| VetCrewMain          | `vetcrew_`           | `vetcrew-dev_`           |
+| VetCrewGames         | `vetcrewgames_`      | `vetcrewgames-dev_`      |
+| VetCrewStore         | `vetcrewstore_`      | `vetcrewstore-dev_`      |
+| adoptananimal        | `adoptananimal_`     | `adoptananimal-dev_`     |
+| as5.odesa.ua         | `as5_`               | `as5-dev_`               |
+| teatralo4ka.odesa.ua | `teatralo4ka_`       | `teatralo4ka-dev_`       |
+| DeviantBlaze         | `deviantblaze_`      | `deviantblaze-dev_`      |
+| AudioRemote          | `audioremote_`       | `audioremote-dev_`       |
+| Alik-family-tree     | `alik_tree_`         | `alik_tree-dev_`         |
+| Alik-vs-Alex         | `alikvsalex_`        | `alikvsalex-dev_`        |
+| islands-of-nonsense  | `islandsofnonsense_` | `islandsofnonsense-dev_` |
+| MindStep             | `mindstep_`          | `mindstep-dev_`          |
+| Slovko               | `slovko_`            | `slovko-dev_`            |
+| DigitalWorkshop      | `digitalworkshop_`   | `digitalworkshop-dev_`   |
+| CV                   | `cv-svelte_`         | `cv-svelte-dev_`         |
+| SeatWise             | `seatwise_`          | `seatwise-dev_`          |
+| HotPaste             | `hotpaste_`          | `hotpaste-dev_`          |
 
 ## 3. Обрані optional-файли
 
@@ -72,7 +96,7 @@
 
 ### 4.16 Тема та скін за замовчуванням
 
-Типова тема — `light-green`, типовий скін — `playful` (із підтримкою `dark`, `orange-purple`, `winter` і `modern`/`minimal`). Анти-FOUC скрипт у `src/app.html` читає `vetcrewstore_theme`, `vetcrewstore_style` та `vetcrewstore_scrollbarMode` до першого кадру.
+Типова тема — `light-green`, типовий скін — `playful` (із підтримкою `dark`, `orange-purple`, `winter` і `modern`/`minimal`). Анти-FOUC скрипт у `src/app.html` читає theme/style/scrollbar keys із префіксом, переданим метаданими layout до першого кадру.
 `light-dark()` не використовується свідомо: тема задається явним вибором користувача, а не лише системною схемою.
 
 ### 4.17 Заголовок на плашці в скіні `playful`

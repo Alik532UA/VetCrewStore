@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * STORAGE-NAMESPACE-v8, «Автоматична перевірка» — фасад сховища є критичним
+ * STORAGE-NAMESPACE-v10, «Автоматична перевірка» — фасад сховища є критичним
  * сервісом, і канон називає тести до нього обов'язковими.
  *
  * Чому саме цей файл, а не ще один інваріант по джерелах. За запасною адресою origin
@@ -73,10 +73,12 @@ async function load() {
 
 beforeEach(() => {
 	browserValue = true;
+	vi.stubEnv('VITE_ENV', 'prod');
 });
 
 afterEach(() => {
 	vi.unstubAllGlobals();
+	vi.unstubAllEnvs();
 });
 
 describe('storage — localStorage', () => {
@@ -110,12 +112,14 @@ describe('storage — localStorage', () => {
 
 		// Сусід по origin. Саме заради цього рядка існує весь файл.
 		mock.setItem('vetcrewgames_theme', 'light');
+		mock.setItem('vetcrewstore-dev_theme', 'light');
 		storage.set('theme', 'dark');
 		storage.set('lang', 'uk');
 
 		storage.clear();
 
 		expect(mock.getItem('vetcrewgames_theme'), 'знищено дані сусіднього застосунку').toBe('light');
+		expect(mock.getItem('vetcrewstore-dev_theme'), 'знищено дані іншого середовища').toBe('light');
 		expect(storage.get('theme')).toBeNull();
 		expect(storage.get('lang')).toBeNull();
 	});
@@ -156,7 +160,7 @@ describe('storage — localStorage', () => {
 
 		storage.set('cfg', '{зламано');
 
-		expect(storage.getJSON('cfg')).toBeNull();
+		expect(storage.getJSON('cfg', (value): value is string[] => Array.isArray(value))).toBeNull();
 	});
 
 	it('setJSON не кидає на циклічній структурі', async () => {
@@ -178,7 +182,38 @@ describe('storage — localStorage', () => {
 		storage.setJSON('favourites', ['butterfly-tshirt']);
 
 		expect(rawKeys(mock)).toEqual([`${PREFIX}favourites`]);
-		expect(storage.getJSON<string[]>('favourites')).toEqual(['butterfly-tshirt']);
+		expect(
+			storage.getJSON(
+				'favourites',
+				(value): value is string[] =>
+					Array.isArray(value) && value.every((item) => typeof item === 'string')
+			)
+		).toEqual(['butterfly-tshirt']);
+	});
+
+	it('відхиляє JSON, який не проходить type guard', async () => {
+		const mock = makeStorage();
+		vi.stubGlobal('localStorage', mock);
+		const storage = await load();
+		storage.setJSON('favourites', [1, 2]);
+
+		expect(
+			storage.getJSON(
+				'favourites',
+				(value): value is string[] =>
+					Array.isArray(value) && value.every((item) => typeof item === 'string')
+			)
+		).toBeNull();
+	});
+
+	it('не перекриває production namespace development namespace', async () => {
+		vi.stubEnv('VITE_ENV', 'dev');
+		vi.resetModules();
+
+		const { PROJECT_PREFIX, STORAGE_PREFIX } = await import('./storagePrefix');
+
+		expect(STORAGE_PREFIX).toBe('vetcrewstore-dev_');
+		expect(STORAGE_PREFIX.startsWith(PROJECT_PREFIX)).toBe(false);
 	});
 });
 
@@ -259,7 +294,9 @@ describe('storage під час prerender', () => {
 
 		expect(storage.get('theme')).toBeNull();
 		expect(storage.set('theme', 'dark')).toBe(false);
-		expect(storage.getJSON('theme')).toBeNull();
+		expect(
+			storage.getJSON('theme', (value): value is string => typeof value === 'string')
+		).toBeNull();
 		expect(storage.setJSON('theme', { a: 1 })).toBe(false);
 		expect(() => storage.remove('theme')).not.toThrow();
 		expect(() => storage.clear()).not.toThrow();

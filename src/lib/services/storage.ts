@@ -1,12 +1,13 @@
 import { browser } from '$app/env';
+import { STORAGE_PREFIX } from './storagePrefix';
 
 /**
  * Exported because it is needed outside this module too: the emergency reset
  * filters cache names by it (`resetService`). A second literal over there would
  * mean two sources for one name, and they drift silently — the caches would simply
- * go unswept (STORAGE-NAMESPACE-v8 § step 5).
+ * go unswept (STORAGE-NAMESPACE-v10 § 6).
  */
-export const PREFIX = 'vetcrewstore_';
+export const PREFIX = STORAGE_PREFIX;
 
 /**
  * Where the facade reports recoverable problems.
@@ -25,11 +26,11 @@ export const setStorageReporter = (fn: Reporter) => {
 
 /**
  * Storage facade to ensure isolation between projects that share one origin.
- * Every key is automatically prefixed with 'vetcrewstore_'.
+ * Every key is automatically prefixed for the current environment.
  *
  * Deployed as a GitHub Pages project site under `alik532ua.github.io/VetCrewStore/`,
  * so keys live in a browser storage shared with every sibling project on that host.
- * The canon (STORAGE-NAMESPACE-v8) requires the prefix either way.
+ * The canon (STORAGE-NAMESPACE-v10) requires the prefix either way.
  *
  * The facade never throws: quota limits, private-mode restrictions and blocked cookies
  * all surface as exceptions from the Web Storage API, and none of them is worth
@@ -96,18 +97,21 @@ export const storage = {
 	/**
 	 * Gets and parses a JSON value from localStorage.
 	 */
-	getJSON<T>(key: string): T | null {
+	getJSON<T>(key: string, isValid: (value: unknown) => value is T): T | null {
 		const raw = this.get(key);
 		if (raw === null) return null;
+		let parsed: unknown;
 		try {
-			return JSON.parse(raw) as T;
+			parsed = JSON.parse(raw);
 		} catch {
-			// Corrupt stored data is recoverable — the caller falls back to a default —
-			// but silence here once hid favourites disappearing with no trace at all.
-			// warn, not error: it is a known-possible state, not a broken build.
 			report(`Discarding unreadable value for "${key}"`);
 			return null;
 		}
+		if (!isValid(parsed)) {
+			report(`Discarding value for "${key}" that failed validation`);
+			return null;
+		}
+		return parsed;
 	},
 
 	/**
@@ -153,15 +157,21 @@ export const storage = {
 			}
 		},
 
-		getJSON<T>(key: string): T | null {
+		getJSON<T>(key: string, isValid: (value: unknown) => value is T): T | null {
 			const raw = this.get(key);
 			if (raw === null) return null;
+			let parsed: unknown;
 			try {
-				return JSON.parse(raw) as T;
+				parsed = JSON.parse(raw);
 			} catch {
 				report(`Discarding unreadable session value for "${key}"`);
 				return null;
 			}
+			if (!isValid(parsed)) {
+				report(`Discarding session value for "${key}" that failed validation`);
+				return null;
+			}
+			return parsed;
 		},
 
 		setJSON(key: string, value: unknown): boolean {

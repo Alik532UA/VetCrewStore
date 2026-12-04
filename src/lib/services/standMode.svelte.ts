@@ -3,7 +3,7 @@ import { storage } from './storage';
 
 export type ContactMode = 'messengers' | 'adaptive' | 'qr';
 
-/** Storage key; the storage facade prepends the `vetcrewstore_` prefix. */
+/** Storage key; the storage facade prepends the current environment's project prefix. */
 const STORAGE_KEY = 'standMode';
 
 /**

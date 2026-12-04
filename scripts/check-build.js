@@ -65,6 +65,36 @@ const htmlFiles = [];
 
 console.log(`Checking ${htmlFiles.length} pages in ${BUILD_DIR}/`);
 
+const buildEnv = process.env.VITE_ENV ?? 'prod';
+const expectedStoragePrefix = buildEnv === 'prod' ? 'vetcrewstore_' : `vetcrewstore-${buildEnv}_`;
+for (const file of htmlFiles) {
+	if (relative(BUILD_DIR, file) === '404.html') continue;
+	const html = readFileSync(file, 'utf-8');
+	const readMeta = (name) => {
+		const content = html.match(new RegExp(`<meta[^>]*name="${name}"[^>]*content="([^"]+)"`))?.[1];
+		return JSON.parse(content?.replace(/&quot;/g, '"') ?? '');
+	};
+	let themeKey = '';
+	let styleKey = '';
+	let scrollbarKey = '';
+	try {
+		themeKey = readMeta('theme-first-frame').key;
+		styleKey = readMeta('style-first-frame').key;
+		scrollbarKey = readMeta('scrollbar-first-frame').key;
+	} catch {
+		// Report malformed or missing first-frame metadata below.
+	}
+	if (
+		themeKey !== `${expectedStoragePrefix}theme` ||
+		styleKey !== `${expectedStoragePrefix}style` ||
+		scrollbarKey !== `${expectedStoragePrefix}scrollbarMode`
+	) {
+		fail(
+			`${relative(BUILD_DIR, file)} has invalid first-frame storage keys; expected prefix "${expectedStoragePrefix}"`
+		);
+	}
+}
+
 // --- 1. no page ships an empty body -----------------------------------------
 // 404.html is the SPA shell and is empty by design.
 const SHELL_PAGES = new Set(['404.html']);

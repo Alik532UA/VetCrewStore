@@ -3,10 +3,14 @@ import { storage } from '#lib/services/storage.ts';
 import { logService } from '#lib/services/logService.svelte.ts';
 
 import { DEFAULT_LOCALE, isLocale, type Locale } from '#lib/i18n/locales.ts';
+import { DEFAULT_THEME, isTheme, THEMES, THEME_KEY, type Theme } from './colorScheme';
 
-export type Theme = 'dark' | 'light-green' | 'orange-purple' | 'winter';
+export type { Theme } from './colorScheme';
 export type SiteStyle = 'modern' | 'minimal' | 'playful';
 export type { Locale };
+
+const isStringArray = (value: unknown): value is string[] =>
+	Array.isArray(value) && value.every((item) => typeof item === 'string');
 
 /**
  * Service for managing application settings like theme, locale, and favorites.
@@ -25,7 +29,6 @@ class Settings {
 	style = $state<SiteStyle>('modern');
 	favorites = $state<string[]>([]);
 
-	private themes: Theme[] = ['dark', 'light-green', 'orange-purple', 'winter'];
 	private styles: SiteStyle[] = ['modern', 'minimal', 'playful'];
 
 	constructor() {
@@ -46,8 +49,8 @@ class Settings {
 			 *
 			 * Recorded in PROJECT-CONTEXT.md § 4.16.
 			 */
-			const savedTheme = storage.get('theme') as Theme | null;
-			this.theme = savedTheme && this.themes.includes(savedTheme) ? savedTheme : 'light-green';
+			const savedTheme = storage.get(THEME_KEY);
+			this.theme = isTheme(savedTheme) ? savedTheme : DEFAULT_THEME;
 
 			// Seeded from the attribute the server already wrote, before any effect can
 			// run. Starting at the default instead meant hydration briefly stamped
@@ -72,7 +75,7 @@ class Settings {
 			}
 
 			// Favorites
-			const savedFavs = storage.getJSON<string[]>('favorites');
+			const savedFavs = storage.getJSON('favorites', isStringArray);
 			if (savedFavs) {
 				this.favorites = savedFavs;
 				logService.info('storage', `Loaded ${this.favorites.length} favorites`);
@@ -118,9 +121,9 @@ class Settings {
 	}
 
 	toggleTheme() {
-		const currentIndex = this.themes.indexOf(this.theme);
-		const nextIndex = (currentIndex + 1) % this.themes.length;
-		this.theme = this.themes[nextIndex];
+		const currentIndex = THEMES.indexOf(this.theme);
+		const nextIndex = (currentIndex + 1) % THEMES.length;
+		this.theme = THEMES[nextIndex];
 	}
 
 	setTheme(theme: Theme) {

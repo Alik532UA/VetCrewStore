@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
+import { SCHEME, THEMES } from './lib/services/colorScheme';
 
 /**
  * Світла тема оголошує `only light` — і ніде не оголошує голе `light`.
@@ -137,31 +138,28 @@ describe('color-scheme світлої теми', () => {
 		expect(порушення, `схема розійшлася з палітрою:\n${порушення.join('\n')}`).toEqual([]);
 	});
 
-	it('перелік темних тем у CSS, у скрипті першого кадру й у контролері — один', () => {
+	it('перелік тем і схеми у CSS, у метаданих першого кадру й у контролері — одне джерело', () => {
 		/*
-		 * Той самий факт лежить у трьох місцях, і жодне з них не може імпортувати два
-		 * інші: скрипт першого кадру не імпортує нічого за визначенням, а CSS не
-		 * імпортує взагалі. UI-UX-v9 § 1.1 називає таку дубльовану умову боргом і
-		 * просить звіряти її інваріантом — ось він.
+		 * CSS cannot import the theme map, and app.html cannot import TypeScript.
+		 * The layout serializes the shared map into metadata so the first-frame
+		 * script and controller consume the same source.
 		 */
 		const заCSS = файлиТем
 			.filter((назва) => /^\s*color-scheme\s*:\s*dark\s*;/m.test(читати(`${ТЕМИ_ТЕКА}/${назва}`)))
 			.map((назва) => назва.replace(/\.css$/, ''))
 			.sort();
 
-		const заРозміткою = (/const DARK_SCHEMES = \[([^\]]+)\]/.exec(читати(РОЗМІТКА))?.[1] ?? '')
-			.split(',')
-			.map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-			.filter(Boolean)
+		const заМетаданими = Object.entries(SCHEME)
+			.filter(([, scheme]) => scheme === 'dark')
+			.map(([theme]) => theme)
 			.sort();
-
-		// `this.theme === 'dark' || this.theme === 'orange-purple'` — перелік як він
-		// написаний у контролері, зібраний з порівнянь у тому самому виразі.
-		const рядокКонтролера = /const темна =([^;]+);/.exec(читати(КОНТРОЛЕР))?.[1] ?? '';
-		const заКонтролером = [...рядокКонтролера.matchAll(/'([^']+)'/g)].map((m) => m[1]).sort();
+		const темиВCSS = файлиТем.map((назва) => назва.replace(/\.css$/, '')).sort();
 
 		expect(заCSS.length, 'у CSS немає жодної темної теми — розбір зламався').toBeGreaterThan(0);
-		expect(заРозміткою, 'DARK_SCHEMES в app.html розійшовся з файлами тем').toEqual(заCSS);
-		expect(заКонтролером, 'перелік у settings.svelte.ts розійшовся з файлами тем').toEqual(заCSS);
+		expect(заМетаданими, 'SCHEME розійшлася з темними CSS-файлами').toEqual(заCSS);
+		expect([...THEMES].sort(), 'THEMES розійшлися зі списком CSS-файлів').toEqual(темиВCSS);
+		expect(читати(РОЗМІТКА)).toContain('themeData.scheme[theme]');
+		expect(читати('src/routes/+layout.svelte')).toContain('themeFirstFrame(STORAGE_PREFIX)');
+		expect(читати(КОНТРОЛЕР)).toContain('THEMES.indexOf(this.theme)');
 	});
 });

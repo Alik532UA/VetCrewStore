@@ -65,4 +65,13 @@ describe('orderService', () => {
 		clearLastOrderReceipt();
 		expect(getLastOrderReceipt()).toBeNull();
 	});
+
+	it('rejects a receipt with an invalid stored shape', async () => {
+		const session = makeStorage();
+		session.setItem('vetcrewstore_last_order_receipt', JSON.stringify({ orderId: 'VCS-invalid' }));
+		vi.stubGlobal('sessionStorage', session);
+		const { getLastOrderReceipt } = await import('./orderService');
+
+		expect(getLastOrderReceipt()).toBeNull();
+	});
 });

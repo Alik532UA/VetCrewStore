@@ -14,6 +14,7 @@ import { storage } from '#lib/services/storage.ts';
 
 const CART_STORAGE_KEY = 'cart';
 const MAX_ITEM_QUANTITY = 99;
+const isCartArray = (value: unknown): value is unknown[] => Array.isArray(value);
 
 export interface CartLine {
 	product: ProductSummary;
@@ -47,8 +48,8 @@ class CartService {
 
 	constructor() {
 		if (browser) {
-			const saved = storage.getJSON<unknown[]>(CART_STORAGE_KEY);
-			if (Array.isArray(saved)) {
+			const saved = storage.getJSON(CART_STORAGE_KEY, isCartArray);
+			if (saved) {
 				this.items = saved.filter(isValidCartItem);
 				logService.info('storage', `Loaded ${this.items.length} cart entries`);
 			}

@@ -12,8 +12,8 @@ import { PREFIX, storage } from '#lib/services/storage.ts';
  * **What is wiped, and why not more.** The origin is shared with the sibling
  * projects on GitHub Pages, so `localStorage.clear()` here would destroy OTHER
  * `localStorage.clear()` here would destroy OTHER projects' data. The `storage`
- * facade removes only keys carrying the `vetcrewstore_` prefix, which is exactly why
- * the reset goes through it rather than touching storage directly (STORAGE-NAMESPACE-v8 § 2).
+ * facade removes only keys carrying the current environment's project prefix, which is exactly why
+ * the reset goes through it rather than touching storage directly (STORAGE-NAMESPACE-v10 § 2).
  *
  * **There is no PWA here yet — and the reset is already scoped for one.** No
  * `vite-plugin-pwa`, no hand-written `service-worker.js`, so today the cache and

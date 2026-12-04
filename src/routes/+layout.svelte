@@ -15,6 +15,8 @@
 	import { browser } from '$app/env';
 	import { trackPageView } from '#lib/services/analytics.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
+	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
+	import { themeFirstFrame } from '#lib/services/colorScheme.ts';
 	import { scrollbar } from '#lib/services/scrollbar.svelte.ts';
 	import { standMode } from '#lib/services/standMode.svelte.ts';
 	import { webVitals } from '#lib/controllers/webVitals.svelte.ts';
@@ -186,6 +188,12 @@
 </script>
 
 <svelte:head>
+	<meta name="theme-first-frame" content={themeFirstFrame(STORAGE_PREFIX)} />
+	<meta name="style-first-frame" content={JSON.stringify({ key: `${STORAGE_PREFIX}style` })} />
+	<meta
+		name="scrollbar-first-frame"
+		content={JSON.stringify({ key: `${STORAGE_PREFIX}scrollbarMode` })}
+	/>
 	<!--
 		No `description` here, and that is the fix rather than an omission.
 
