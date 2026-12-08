@@ -103,6 +103,17 @@
 		background: transparent;
 		color: var(--color-text);
 		cursor: pointer;
+		transition:
+			background var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.size-modal__close:hover {
+		background: var(--control-surface);
+	}
+
+	.size-modal__close:active {
+		transform: scale(0.92);
 	}
 
 	.size-modal__grid {
@@ -121,12 +132,17 @@
 		cursor: pointer;
 		transition:
 			background var(--transition-fast),
-			border-color var(--transition-fast);
+			border-color var(--transition-fast),
+			transform var(--transition-fast);
 	}
 
 	.size-modal__btn:hover {
 		background: var(--color-primary);
 		border-color: var(--color-primary);
 		color: var(--color-text-on-accent);
+	}
+
+	.size-modal__btn:active {
+		transform: scale(0.95);
 	}
 </style>

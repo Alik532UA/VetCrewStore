@@ -79,6 +79,7 @@
 				type="button"
 				class="qty-btn"
 				aria-label={t('cart.decreaseQty')}
+				disabled={quantity <= 1}
 				data-testid="product-qty-decrease-btn"
 				onclick={() => onQuantityChange(Math.max(1, quantity - 1))}
 			>
@@ -89,6 +90,7 @@
 				type="button"
 				class="qty-btn"
 				aria-label={t('cart.increaseQty')}
+				disabled={quantity >= 20}
 				data-testid="product-qty-increase-btn"
 				onclick={() => onQuantityChange(Math.min(20, quantity + 1))}
 			>
@@ -150,6 +152,14 @@
 			box-shadow var(--transition-fast);
 	}
 
+	.color-btn:hover .color-btn__dot {
+		transform: scale(1.1);
+	}
+
+	.color-btn:active .color-btn__dot {
+		transform: scale(0.92);
+	}
+
 	.color-btn--active .color-btn__dot {
 		border-color: var(--color-primary);
 		box-shadow: 0 0 0 2px var(--color-primary);
@@ -177,6 +187,11 @@
 
 	.size-btn:hover {
 		border-color: var(--color-field-border-hover);
+		background: var(--control-surface);
+	}
+
+	.size-btn:active {
+		transform: scale(0.95);
 	}
 
 	.size-btn--active {
@@ -193,6 +208,15 @@
 		padding: 4px;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--color-field-border);
+		transition: border-color var(--transition-fast);
+	}
+
+	.qty-picker:hover {
+		border-color: var(--color-field-border-hover);
+	}
+
+	.qty-picker:focus-within {
+		border-color: var(--color-primary);
 	}
 
 	.qty-btn {
@@ -206,6 +230,24 @@
 		align-items: center;
 		justify-content: center;
 		cursor: pointer;
+		transition:
+			background var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast),
+			opacity var(--transition-fast);
+	}
+
+	.qty-btn:not(:disabled):hover {
+		background: var(--control-surface-hover);
+	}
+
+	.qty-btn:not(:disabled):active {
+		transform: scale(0.92);
+	}
+
+	.qty-btn:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
 	}
 
 	.qty-value {

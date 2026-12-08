@@ -102,6 +102,7 @@
 											type="button"
 											class="qty-btn"
 											aria-label={t('cart.increaseQty')}
+											disabled={line.quantity >= 99}
 											data-testid="cart-increase-{line.product.slug}-{line.size.toLowerCase()}-btn"
 											onclick={() =>
 												cart.setQuantity(
@@ -265,6 +266,15 @@
 		padding: 4px;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--color-field-border);
+		transition: border-color var(--transition-fast);
+	}
+
+	.qty-picker:hover {
+		border-color: var(--color-field-border-hover);
+	}
+
+	.qty-picker:focus-within {
+		border-color: var(--color-primary);
 	}
 
 	.qty-btn,
@@ -279,6 +289,26 @@
 		align-items: center;
 		justify-content: center;
 		cursor: pointer;
+		transition:
+			background var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast),
+			opacity var(--transition-fast);
+	}
+
+	.qty-btn:not(:disabled):hover,
+	.remove-btn:hover {
+		background: var(--control-surface-hover);
+	}
+
+	.qty-btn:not(:disabled):active,
+	.remove-btn:active {
+		transform: scale(0.92);
+	}
+
+	.qty-btn:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
 	}
 
 	.remove-btn:hover {

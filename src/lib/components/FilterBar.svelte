@@ -217,6 +217,10 @@
 		background: var(--color-bg-surface);
 	}
 
+	.filter-toggle:active {
+		transform: scale(0.96);
+	}
+
 	.filter-toggle--active {
 		background: var(--color-primary);
 		color: var(--color-text-on-accent);

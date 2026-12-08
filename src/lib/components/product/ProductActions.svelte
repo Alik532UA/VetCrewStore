@@ -170,6 +170,10 @@
 		color: var(--color-primary);
 	}
 
+	.detail__qr-btn:active {
+		transform: scale(0.95);
+	}
+
 	.detail__aside-actions .btn--secondary,
 	.detail__sibling {
 		background: var(--color-bg-card);
@@ -184,6 +188,10 @@
 	.detail__sibling:hover {
 		transform: translateY(-2px);
 		box-shadow: var(--shadow-lg);
+	}
+
+	.detail__sibling:active {
+		transform: scale(0.98);
 	}
 
 	.detail__siblings {

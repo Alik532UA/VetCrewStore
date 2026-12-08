@@ -85,7 +85,15 @@
 		display: flex;
 		align-items: flex-start;
 		transform: translateX(-50%);
-		transition: width var(--transition-fast);
+		transition:
+			width var(--transition-fast),
+			transform var(--transition-fast);
+	}
+	.product-card__barrel:hover .product-card__barrel-pill {
+		transform: translateX(-50%) scale(1.06);
+	}
+	.product-card__barrel:active .product-card__barrel-pill {
+		transform: translateX(-50%) scale(0.94);
 	}
 	.product-card__barrel--active .product-card__barrel-pill {
 		width: 24px;
