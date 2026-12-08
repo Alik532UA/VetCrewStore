@@ -13,9 +13,12 @@ test.describe('the checkout form', () => {
 			await page.goto('/product/butterfly-tshirt');
 			await page.getByTestId('product-size-m-btn').click();
 			await page.getByTestId('add-to-cart-btn').click();
+			await expect(page.getByTestId('nav-cart-count-badge')).toContainText('1');
 			await page.goto('/cart');
+			await expect(page.locator('.checkout-form')).toBeVisible();
 			await page.evaluate((t) => localStorage.setItem('vetcrewstore_theme', t), theme);
 			await page.reload();
+			await expect(page.locator('.checkout-form')).toBeVisible();
 
 			const fields = await page.evaluate(() => {
 				const els = [

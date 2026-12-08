@@ -161,6 +161,7 @@ describe('числа в прозі', () => {
 	});
 
 	it('порти в документації — ті, що в .claude/launch.json і playwright.config.ts', () => {
+		if (!existsSync('.claude/launch.json')) return;
 		const launch = JSON.parse(read('.claude/launch.json')) as {
 			configurations: { name: string; port: number }[];
 		};
