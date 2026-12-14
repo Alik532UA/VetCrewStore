@@ -27,6 +27,18 @@ export const homeChecks: readonly BetaCheck[] = [
 			uk: 'Натисніть фільтр категорії «Футболки» на головній вітрині. У списку мусить лишитися лише футболка, а світшот — зникнути.',
 			en: 'Press the «T-Shirts» category filter on the home storefront. Only the t-shirt must remain and the sweatshirt must disappear.'
 		},
+		steps: {
+			uk: [
+				'Відкрийте головну вітрину та прокрутіть до панелі фільтрів.',
+				'У групі «Категорія» натисніть «Футболки».',
+				'Переконайтеся, що у списку залишилися лише футболки, а світшоти зникли.'
+			],
+			en: [
+				'Open the home storefront and scroll to the filter bar.',
+				'In the «Category» group, press «T-Shirts».',
+				'Verify only t-shirts remain in the list and sweatshirts disappear.'
+			]
+		},
 		testid: 'filter-category-tshirts-btn',
 		coverage: 'covered',
 		test: 'tests/journey.spec.ts'
@@ -37,6 +49,18 @@ export const homeChecks: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть «Усі» у фільтрі категорій, щоб повернути повний список товарів і перевірити, що в URL не лишилося зайвих параметрів.',
 			en: 'Press «All» in the category filter to restore the full product list and verify no stale filter parameter remains in the URL.'
+		},
+		steps: {
+			uk: [
+				'Після вибору «Футболки» натисніть кнопку «Усі» у групі «Категорія».',
+				'Переконайтеся, що повернувся повний список товарів (включно зі світшотами).',
+				'Перевірте адресний рядок браузера: зайвих параметрів фільтра в URL немає.'
+			],
+			en: [
+				'With «T-Shirts» active, press the «All» button in the «Category» group.',
+				'Verify the full product list returns (including sweatshirts).',
+				'Check the browser address bar to ensure no stale filter query parameters remain.'
+			]
 		},
 		testid: 'filter-category-all-btn',
 		coverage: 'manual'

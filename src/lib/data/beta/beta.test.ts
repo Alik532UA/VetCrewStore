@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_BETA_CHECKS, BETA_TABS, BETA_UNCOVERED_ROUTES } from './tabs';
+import { HIDDEN_ROUTES } from '#lib/config.ts';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import { LOCALES } from '#lib/i18n/locales.ts';
 
 /**
@@ -33,10 +35,8 @@ import { LOCALES } from '#lib/i18n/locales.ts';
  * Правила § 8 говорять про те, що є на ЦІЙ сторінці: `beta-lang-btn`,
  * знайдений у чужому компоненті, нічого не довів би.
  */
-const PAGE_SOURCE = readFileSync(
-	'src/routes/[[lang=lang]]/beta-test-checklists/+page.svelte',
-	'utf8'
-);
+const PAGE_PATH = `src/routes/[[lang=lang]]/${hiddenRoutes.betaChecklist}/+page.svelte`;
+const PAGE_SOURCE = readFileSync(PAGE_PATH, 'utf8');
 const ROW_SOURCE = readFileSync('src/lib/components/beta/BetaCheckRow.svelte', 'utf8');
 
 const walk = (dir: string, out: string[] = []): string[] => {
@@ -144,6 +144,51 @@ const locatorMatchers = (): RegExp[] => {
 
 describe('чеклист бета-тестування', () => {
 	const matchers = locatorMatchers();
+
+	it('сторінка чеклиста є і прихована через hidden-routes.json (§ 4.1)', () => {
+		const route = `/${hiddenRoutes.betaChecklist}`;
+		expect(existsSync(PAGE_PATH)).toBe(true);
+		expect(HIDDEN_ROUTES).toContain(route);
+		expect(BETA_UNCOVERED_ROUTES).toContain(route);
+	});
+
+	it('рядки показують кроки виконання (steps) і тест для covered', () => {
+		expect(ROW_SOURCE).toContain('check.steps');
+		expect(ROW_SOURCE).toContain('check.test');
+	});
+
+	it('кроки виконання (steps) узгоджені між мовами й без цифр на початку', () => {
+		const bad = ALL_BETA_CHECKS.filter((check) => check.steps !== undefined).flatMap((check) => {
+			const issues: string[] = [];
+			const { uk, en } = check.steps!;
+			if (uk.length === 0 || en.length === 0) issues.push(`${check.id}: порожній масив steps`);
+			if (uk.length !== en.length) {
+				issues.push(`${check.id}: різна довжина steps (${uk.length} vs ${en.length})`);
+			}
+			uk.forEach((step, i) => {
+				if (!step.trim()) issues.push(`${check.id}: порожній uk крок #${i + 1}`);
+				if (/^\s*\d+[.)]/.test(step))
+					issues.push(`${check.id}: цифра на початку uk кроку #${i + 1}`);
+				if (/[Ѐ-ӿ]['ʼ‘][Ѐ-ӿ]/.test(step)) {
+					issues.push(`${check.id}: не U+2019 в uk кроці #${i + 1}`);
+				}
+			});
+			en.forEach((step, i) => {
+				if (!step.trim()) issues.push(`${check.id}: порожній en крок #${i + 1}`);
+				if (/^\s*\d+[.)]/.test(step))
+					issues.push(`${check.id}: цифра на початку en кроку #${i + 1}`);
+				if (/[Ѐ-ӿ]/.test(step)) issues.push(`${check.id}: кирилиця в en кроці #${i + 1}`);
+			});
+			return issues;
+		});
+		expect(bad, bad.join('\n')).toEqual([]);
+	});
+
+	it('робочі межі § 8: лічильник застарілих і порожня вкладка', () => {
+		expect(PAGE_SOURCE).toContain('staleCount');
+		expect(PAGE_SOURCE).toContain('emptyTab');
+		expect(PAGE_SOURCE).toContain('data-sveltekit-preload-data="false"');
+	});
 
 	it('перевірка жива: пункти й локатори знайдено', () => {
 		expect(ALL_BETA_CHECKS.length, 'пунктів немає — перевіряти нічого').toBeGreaterThan(20);

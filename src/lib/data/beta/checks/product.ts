@@ -8,6 +8,18 @@ export const productChecks: readonly BetaCheck[] = [
 			uk: 'Оберіть розмір L і натисніть «Додати в кошик». Лічильник кошика в шапці мусить збільшитися, а текст кнопки — показувати обраний розмір.',
 			en: 'Pick size L and press «Add to Cart». The header cart counter must increase and the button label must show the chosen size.'
 		},
+		steps: {
+			uk: [
+				'На головній сторінці відкрийте картку будь-якого товару.',
+				'На сторінці товару оберіть розмір L і натисніть кнопку «Додати в кошик».',
+				'Звірте, що лічильник біля «Кошик» у шапці зріс і на кнопці видно обраний розмір.'
+			],
+			en: [
+				'Open any product card from the storefront.',
+				'Select size L and click «Add to Cart».',
+				'Confirm the header cart counter incremented and the button shows the selected size.'
+			]
+		},
 		testid: 'add-to-cart-btn',
 		coverage: 'covered',
 		test: 'tests/journey.spec.ts'

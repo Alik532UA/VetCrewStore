@@ -8,6 +8,18 @@ export const commonChecks: readonly BetaCheck[] = [
 			uk: 'Натисніть кнопку теми в шапці. Мусить відкритися список із чотирьох тем із позначеною поточною; вибір теми одразу міняє кольори сторінки.',
 			en: 'Press the theme button in the header. A list of four themes must open with the current one marked; picking one changes the page colours at once.'
 		},
+		steps: {
+			uk: [
+				'Натисніть кнопку вибору теми в шапці сайту.',
+				'Переконайтеся, що відкрився список із чотирьох тем («Темний ліс», «Сонячний сад», «Магічний захід», «Зимова казка») із позначеною поточною.',
+				'Виберіть іншу тему зі списку й перевірте, що кольори змінилися одразу.'
+			],
+			en: [
+				'Press the theme button in the site header.',
+				'Check that all four themes appear («Dark Forest», «Sunny Garden», «Magic Sunset», «Winter Tale») with the active one marked.',
+				'Pick another theme and verify page colours update at once.'
+			]
+		},
 		testid: 'theme-toggle-btn',
 		coverage: 'covered',
 		test: 'tests/ui.spec.ts'
@@ -40,6 +52,18 @@ export const commonChecks: readonly BetaCheck[] = [
 			uk: 'Натисніть кнопку вигляду. Мусить бути рівно два варіанти; перемикання міняє форму кутів у кнопок і карток, а кольори лишає ті самі.',
 			en: 'Press the style button. There must be exactly two options; switching changes the corner shapes of buttons and cards and leaves the colours alone.'
 		},
+		steps: {
+			uk: [
+				'Натисніть кнопку вибору стилю в шапці сайту.',
+				'Перемкніть між двома варіантами оформлення й огляньте форму кутів карток та кнопок.',
+				'Переконайтеся, що кольори сторінки при цьому не змінилися.'
+			],
+			en: [
+				'Press the style toggle button in the site header.',
+				'Switch between the two style options and inspect card and button corner shapes.',
+				'Confirm page colours stay the same.'
+			]
+		},
 		testid: 'style-toggle-btn',
 		coverage: 'covered',
 		test: 'tests/skin-overrides.spec.ts'
@@ -50,6 +74,18 @@ export const commonChecks: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть кнопку мови й оберіть українську. Адреса мусить початися з /uk/, а всі підписи стати українськими — включно з шапкою й підвалом.',
 			en: 'Press the language button and pick Ukrainian. The address must start with /uk/ and every label must turn Ukrainian — header and footer included.'
+		},
+		steps: {
+			uk: [
+				'Натисніть кнопку вибору мови в шапці сайту.',
+				'Виберіть українську зі списку.',
+				'Перевірте /uk/ в адресному рядку та український переклад у шапці й підвалі.'
+			],
+			en: [
+				'Press the language button in the header.',
+				'Select Ukrainian from the list.',
+				'Check for /uk/ in the URL and Ukrainian labels in header and footer.'
+			]
 		},
 		testid: 'lang-toggle-btn',
 		coverage: 'covered',
@@ -62,6 +98,18 @@ export const commonChecks: readonly BetaCheck[] = [
 			uk: 'Оберіть німецьку, потім нідерландську. Англійських рядків серед підписів лишитися НЕ мусить.',
 			en: 'Pick German, then Dutch. No English strings may be left among the labels.'
 		},
+		steps: {
+			uk: [
+				'Натисніть кнопку мови в шапці й оберіть німецьку.',
+				'Прогляньте шапку, картки та підвал на відсутність неперекладених англійських слів.',
+				'Повторіть те саме для нідерландської.'
+			],
+			en: [
+				'Press the language button in the header and choose German.',
+				'Scan the header, cards, and footer for any leftover English strings.',
+				'Repeat for Dutch.'
+			]
+		},
 		testid: 'lang-toggle-btn',
 		negative: true,
 		coverage: 'manual'
@@ -72,6 +120,18 @@ export const commonChecks: readonly BetaCheck[] = [
 		text: {
 			uk: 'У підвалі натисніть іконку пошти поруч із логотипом Vet Crew. Мусить з’явитися сповіщення з кнопкою «Відкрити поштовий клієнт», а адреса — потрапити в буфер обміну.',
 			en: 'In the footer, press the mail icon beside the Vet Crew logo. A toast must appear with «Open mail client», and the address must be copied to the clipboard.'
+		},
+		steps: {
+			uk: [
+				'Прогорніть будь-яку сторінку до підвала й знайдіть іконку пошти біля логотипа Vet Crew.',
+				'Натисніть іконку й перевірте появу сповіщення з кнопкою «Відкрити поштовий клієнт».',
+				'Вставте вміст буфера обміну в будь-яке поле й переконайтеся, що скопійовано пошту.'
+			],
+			en: [
+				'Scroll down to the footer and click the mail icon beside the Vet Crew logo.',
+				'Verify a toast appears with «Open mail client».',
+				'Paste from clipboard to verify the email address was copied.'
+			]
 		},
 		testid: 'footer-org-vetcrew-mail-link',
 		coverage: 'manual'

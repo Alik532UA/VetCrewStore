@@ -1,4 +1,5 @@
 import { localeSegment, type Locale } from '#lib/i18n/locales.ts';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import type { SiblingId } from '#lib/siblings.ts';
 import type { TranslationKey } from '#lib/i18n/translations/en.ts';
 import type { ScrollbarMode } from '#lib/services/scrollbar.svelte.ts';
@@ -19,7 +20,7 @@ export const SITE_BASE = __BASE_PATH__;
 /**
  * Routes that are served in every language and kept out of the search index.
  */
-export const HIDDEN_ROUTES = ['/beta-test-checklists'] as const;
+export const HIDDEN_ROUTES = [`/${hiddenRoutes.betaChecklist}`] as const;
 
 export const isHiddenRoute = (path: string): boolean =>
 	(HIDDEN_ROUTES as readonly string[]).includes(path);
