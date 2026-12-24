@@ -61,6 +61,32 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 	).toBeNull();
 });
 
+test('one product in two colours still ends in a receipt, not in an error page', async ({
+	page
+}) => {
+	await page.goto('/');
+	await page.evaluate(() =>
+		localStorage.setItem(
+			'vetcrewstore_cart',
+			JSON.stringify([
+				{ slug: 'butterfly-tshirt', size: 'M', color: 'white', quantity: 1 },
+				{ slug: 'butterfly-tshirt', size: 'M', color: 'green', quantity: 1 }
+			])
+		)
+	);
+	await page.goto('/cart');
+
+	await page.getByTestId('checkout-name-input').fill('Olena Koval');
+	await page.getByTestId('checkout-email-input').fill('olena@example.org');
+	await page.getByTestId('checkout-phone-input').fill('+380671112233');
+	await page.getByTestId('checkout-country-input').fill('Ukraine');
+	await page.getByTestId('checkout-city-input').fill('Kyiv');
+	await page.getByTestId('checkout-address-input').fill('Khreshchatyk 10, apt 4');
+	await page.getByTestId('checkout-submit-btn').click();
+
+	await expect(page.getByTestId('checkout-receipt-card').locator('.receipt-line')).toHaveCount(2);
+});
+
 test('the checkout form refuses to submit empty and announces validation errors', async ({
 	page
 }) => {

@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { formatUsd } from '#lib/data/currency.ts';
-	import type { OrderReceipt } from '#lib/data/types.ts';
+	import { allProducts } from '#lib/data/products.ts';
+	import type { OrderItem, OrderReceipt } from '#lib/data/types.ts';
 	import { toast } from '#lib/controllers/toast.svelte.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import { copyText } from '#lib/utils/copyText.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -20,10 +22,19 @@
 	// even if the shop goes live before this tab is closed.
 	const isDemo = $derived(receipt.mode === 'stub');
 
+	/** Size and colour: together they tell apart two lines of the same product. */
+	function variantOf(item: OrderItem): string {
+		const color = allProducts
+			.find((p) => p.slug === item.slug)
+			?.colors.find((c) => c.id === item.color);
+		return color ? `${item.size}, ${color.label[settings.locale]}` : item.size;
+	}
+
 	async function handleCopyReceipt() {
 		const lines = receipt.items
 			.map(
-				(i) => `- ${i.name} (${i.size}) x ${i.quantity} = ${formatUsd(i.unitPriceUsd * i.quantity)}`
+				(i) =>
+					`- ${i.name} (${variantOf(i)}) x ${i.quantity} = ${formatUsd(i.unitPriceUsd * i.quantity)}`
 			)
 			.join('\n');
 		const text = [
@@ -53,9 +64,9 @@
 	{/if}
 
 	<div class="receipt-summary">
-		{#each receipt.items as item (item.slug + item.size)}
+		{#each receipt.items as item (item.slug + '-' + item.size + '-' + item.color)}
 			<div class="receipt-line">
-				<span>{item.name} ({item.size}) &times; {item.quantity}</span>
+				<span>{item.name} ({variantOf(item)}) &times; {item.quantity}</span>
 				<strong>{formatUsd(item.unitPriceUsd * item.quantity)} USD</strong>
 			</div>
 		{/each}

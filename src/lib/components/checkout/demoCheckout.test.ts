@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'svelte/server';
+import { allProducts } from '#lib/data/products.ts';
 import type { OrderMode, OrderReceipt } from '#lib/data/types.ts';
 import { en } from '#lib/i18n/translations/en.ts';
 import CheckoutForm from './CheckoutForm.svelte';
@@ -95,6 +96,20 @@ describe('demo checkout notices', () => {
 		expect(html).toContain(en['checkout.success.stubTitle']);
 		expect(html).toContain(en['checkout.success.stubNotice']);
 		expect(html).not.toContain(en['checkout.success.title']);
+	});
+
+	it('names the colour, so two lines of one product stay distinct', () => {
+		const base = receipt('stub');
+		const items = (['white', 'green'] as const).map((color) => ({ ...base.items[0], color }));
+		const html = render(CheckoutReceipt, {
+			props: { receipt: { ...base, items }, onNewOrder: () => {} }
+		}).body;
+
+		const labels = allProducts[0].colors
+			.filter((c) => c.id === 'white' || c.id === 'green')
+			.map((c) => `(M, ${c.label.en})`);
+		expect(labels).toHaveLength(2);
+		for (const label of labels) expect(html).toContain(label);
 	});
 
 	it('confirms a real order without demo wording', () => {
