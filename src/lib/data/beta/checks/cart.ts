@@ -36,18 +36,18 @@ export const cartChecks: readonly BetaCheck[] = [
 		id: 'cart_3',
 		category: { uk: 'Валідація', en: 'Validation' },
 		text: {
-			uk: 'Натисніть «Підтвердити замовлення» з порожніми полями в кошику. Замовлення НЕ мусить відправитися; біля обов’язкових полів мають з’явитися підказки.',
-			en: 'Press «Confirm Order» with empty fields in the cart. The order must NOT submit and validation errors must appear beside required fields.'
+			uk: 'Натисніть «Створити демо-чек» з порожніми полями в кошику. Замовлення НЕ мусить відправитися; біля обов’язкових полів мають з’явитися підказки.',
+			en: 'Press «Create demo receipt» with empty fields in the cart. The order must NOT submit and validation errors must appear beside required fields.'
 		},
 		steps: {
 			uk: [
 				'Додайте будь-який товар у кошик і відкрийте сторінку «Кошик».',
-				'Лишіть обов’язкові поля («Ім’я та прізвище», «Email» тощо) порожніми й натисніть «Підтвердити замовлення».',
+				'Лишіть обов’язкові поля («Ім’я та прізвище», «Email» тощо) порожніми й натисніть «Створити демо-чек».',
 				'Переконайтеся, що замовлення не створилося, а під полями з’явилися підказки.'
 			],
 			en: [
 				'Add any item to the cart and open «Cart».',
-				'Leave required fields empty and click «Confirm Order».',
+				'Leave required fields empty and click «Create demo receipt».',
 				'Verify the form blocks submission and displays field-level hints.'
 			]
 		},
@@ -60,19 +60,19 @@ export const cartChecks: readonly BetaCheck[] = [
 		id: 'cart_4',
 		category: { uk: 'Квитанція', en: 'Receipt' },
 		text: {
-			uk: 'Заповніть усі обов’язкові поля в кошику та натисніть «Підтвердити замовлення». На екрані мусить з’явитися номер замовлення у форматі VCS-... та кнопка копіювання деталей без переходу на сторонні сервіси.',
-			en: 'Fill all required fields in the cart and confirm. A VCS-... order reference and copy button must appear on the page without leaving the site.'
+			uk: 'Заповніть усі обов’язкові поля в кошику та натисніть «Створити демо-чек». Заголовок мусить прямо казати, що замовлення не оформлено; нижче мають бути номер у форматі VCS-... та кнопка копіювання деталей без переходу на сторонні сервіси.',
+			en: 'Fill all required fields in the cart and press «Create demo receipt». The heading must say plainly that no order was placed, and a VCS-... number and copy button must appear on the page without leaving the site.'
 		},
 		steps: {
 			uk: [
 				'Відкрийте «Кошик» із доданим товаром і заповніть «Ім’я та прізвище», «Email», «Номер телефону», «Країна», «Місто» й «Адреса доставки / відділення».',
-				'Натисніть «Підтвердити замовлення».',
-				'Перевірте номер замовлення формату VCS-... і кнопку копіювання деталей на цій самій сторінці.'
+				'Переконайтеся, що над полями видно попередження про демо-режим, і натисніть «Створити демо-чек».',
+				'Перевірте заголовок про те, що замовлення не оформлено, номер формату VCS-... і кнопку копіювання деталей на цій самій сторінці.'
 			],
 			en: [
 				'Open «Cart» with an item and fill in all required shipping and contact fields.',
-				'Click «Confirm Order».',
-				'Verify a VCS-... order number and a copy-details button appear on the same page.'
+				'Check that the demo warning is shown above the fields, then click «Create demo receipt».',
+				'Verify the heading says no order was placed, and a VCS-... number and a copy-details button appear on the same page.'
 			]
 		},
 		testid: 'checkout-submit-btn',

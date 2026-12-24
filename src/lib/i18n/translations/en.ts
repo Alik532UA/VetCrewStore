@@ -27,6 +27,8 @@ export const en = {
 		'By wearing or gifting Vet Crew merch, you help cover veterinary care, vaccinations, food, and evacuation logistics while spreading awareness of our mission.',
 	'about.p4':
 		'Orders are currently placed directly on the website. Select your size, add items to your cart, and submit your delivery details — no external forms or accounts needed.',
+	'about.p4Demo':
+		'The online checkout is still a demo: you can pick a size, fill the cart, and try the form, but orders are not accepted or delivered yet.',
 	'about.note.title': 'Languages & Delivery Information',
 	'about.countries.text': 'Available in English, Ukrainian, German, and Dutch.',
 	'about.countries.expanding':
@@ -76,8 +78,9 @@ export const en = {
 	'cart.decreaseQty': 'Decrease quantity',
 	'cart.addedToast': 'Added {name} ({size}) × {qty} to cart',
 	'checkout.shipping.title': 'Contact & Delivery Details',
+	'checkout.stubModeTitle': 'Demo checkout: orders are not accepted yet',
 	'checkout.stubModeBanner':
-		'Demo checkout mode: orders are recorded locally on this device until payment & backend sync are enabled.',
+		'You can try the form, but nothing is sent to us, charged, or delivered. Please use made-up details instead of your real ones.',
 	'checkout.form.name': 'Full Name',
 	'checkout.form.name.placeholder': 'Your full name',
 	'checkout.form.email': 'Email',
@@ -91,6 +94,7 @@ export const en = {
 	'checkout.form.comment': 'Order Note (optional)',
 	'checkout.form.comment.placeholder': 'Preferred delivery service or any note...',
 	'checkout.form.submit': 'Confirm Order',
+	'checkout.form.submitDemo': 'Create demo receipt',
 	'checkout.validation.name': 'Please enter your full name (at least 2 characters)',
 	'checkout.validation.email': 'Please enter a valid email address',
 	'checkout.validation.phone': 'Please enter a valid phone number',
@@ -98,9 +102,11 @@ export const en = {
 	'checkout.validation.city': 'Please enter your city',
 	'checkout.validation.address': 'Please enter a delivery address or pickup branch',
 	'checkout.success.title': 'Order Recorded!',
+	'checkout.success.stubTitle': 'Demo only — no order was placed',
 	'checkout.success.orderNumber': 'Order reference',
+	'checkout.success.stubNumber': 'Demo receipt number',
 	'checkout.success.stubNotice':
-		'Your order summary has been saved locally (demo checkout mode — online payment and server dispatch are not connected yet).',
+		'Nothing was sent to Vet Crew, so nothing will be charged or delivered. These details exist only in this browser tab.',
 	'checkout.copyReceipt': 'Copy order details',
 	'checkout.receiptCopied': 'Order details copied to clipboard',
 	'checkout.newOrder': 'Create another order',

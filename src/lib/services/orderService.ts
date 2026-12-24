@@ -3,6 +3,7 @@ import {
 	PRODUCT_COLORS,
 	type OrderCustomer,
 	type OrderItem,
+	type OrderMode,
 	type OrderPayload,
 	type OrderReceipt
 } from '#lib/data/types.ts';
@@ -66,9 +67,11 @@ function isOrderReceipt(value: unknown): value is OrderReceipt {
  *
  * Stage 1 uses `StubOrderTransport` on-site with no external requests.
  * To connect Firebase Firestore + App Check later (matching `teatralo4ka.odesa.ua`),
- * implement this interface and swap `activeTransport`.
+ * implement this interface and swap `activeTransport`. The demo notices follow its `mode`,
+ * so they disappear with the stub and need no separate switch.
  */
 export interface OrderTransport {
+	readonly mode: OrderMode;
 	submit(payload: OrderPayload): Promise<OrderReceipt>;
 }
 
@@ -81,10 +84,12 @@ function generateOrderId(now = new Date()): string {
 }
 
 export class StubOrderTransport implements OrderTransport {
+	readonly mode = 'stub';
+
 	async submit(payload: OrderPayload): Promise<OrderReceipt> {
 		const receipt: OrderReceipt = {
 			orderId: generateOrderId(),
-			mode: 'stub',
+			mode: this.mode,
 			createdAt: payload.createdAt,
 			subtotalUsd: payload.subtotalUsd,
 			items: payload.items,
@@ -95,6 +100,9 @@ export class StubOrderTransport implements OrderTransport {
 }
 
 const activeTransport: OrderTransport = new StubOrderTransport();
+
+/** True while orders reach nobody: the checkout then has to say so before asking for data. */
+export const isDemoCheckout = activeTransport.mode === 'stub';
 
 export async function submitOrder(payload: OrderPayload): Promise<OrderReceipt> {
 	const receipt = await activeTransport.submit(payload);

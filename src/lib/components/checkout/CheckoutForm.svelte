@@ -4,7 +4,7 @@
 	import { t, type TranslationKey } from '#lib/i18n/index.ts';
 	import { track } from '#lib/services/analytics.ts';
 	import { cart } from '#lib/services/cart.svelte.ts';
-	import { submitOrder } from '#lib/services/orderService.ts';
+	import { isDemoCheckout, submitOrder } from '#lib/services/orderService.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
@@ -149,6 +149,13 @@
 	novalidate
 	data-testid="checkout-form"
 >
+	{#if isDemoCheckout}
+		<div class="checkout-demo-note" role="note" data-testid="checkout-demo-message">
+			<strong class="checkout-demo-note__title">{t('checkout.stubModeTitle')}</strong>
+			<p class="checkout-demo-note__text">{t('checkout.stubModeBanner')}</p>
+		</div>
+	{/if}
+
 	<h2 class="checkout-heading">{t('checkout.shipping.title')}</h2>
 	<div class="form-grid">
 		{#each FIELDS as field (field.name)}
@@ -189,8 +196,6 @@
 		</div>
 	</div>
 
-	<p class="checkout-demo-note">{t('checkout.stubModeBanner')}</p>
-
 	<div class="checkout-submit">
 		<Button
 			type="submit"
@@ -200,7 +205,7 @@
 			data-testid="checkout-submit-btn"
 		>
 			<Icon name="shopping-bag" size="1.2rem" />
-			<span>{t('checkout.form.submit')}</span>
+			<span>{t(isDemoCheckout ? 'checkout.form.submitDemo' : 'checkout.form.submit')}</span>
 		</Button>
 	</div>
 </form>
@@ -262,13 +267,21 @@
 	}
 
 	.checkout-demo-note {
-		margin: var(--space-lg) 0 0;
-		padding: var(--space-sm) var(--space-md);
+		margin: 0 0 var(--space-lg);
+		padding: var(--space-md);
+		border: 2px solid var(--color-primary-on-surface);
 		border-radius: var(--radius-md);
-		background: var(--control-surface);
-		color: var(--color-text-muted);
-		font-size: 0.85rem;
+		background: var(--color-bg-card);
+		color: var(--color-text);
 		line-height: 1.45;
+	}
+
+	.checkout-demo-note__title {
+		font-size: 1.1rem;
+	}
+
+	.checkout-demo-note__text {
+		margin: 6px 0 0;
 	}
 
 	.checkout-submit {

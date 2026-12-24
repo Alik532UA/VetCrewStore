@@ -33,6 +33,10 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 	await expect(page).toHaveURL(/\/cart$/);
 	await expect(page.getByTestId('cart-item-butterfly-tshirt-l-row')).toBeVisible();
 
+	// Until a real transport is connected, the shopper is told so before typing anything.
+	await expect(page.getByTestId('checkout-demo-message')).toBeVisible();
+	await expect(page.getByTestId('checkout-submit-btn')).toContainText('demo');
+
 	await page.getByTestId('checkout-name-input').fill('Olena Koval');
 	await page.getByTestId('checkout-email-input').fill('olena@example.org');
 	await page.getByTestId('checkout-phone-input').fill('+380671112233');
@@ -43,6 +47,7 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 
 	const receipt = page.getByTestId('checkout-receipt-card');
 	await expect(receipt).toBeVisible();
+	await expect(receipt.getByRole('heading')).toContainText('no order was placed');
 	await expect(receipt).toContainText('VCS-');
 	await expect(receipt).toContainText('29');
 });

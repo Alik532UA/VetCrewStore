@@ -27,6 +27,8 @@ export const de = {
 		'Mit dem Tragen oder Verschenken von Vet Crew Merch unterstützen Sie direkt Behandlungen, Impfungen, Futter und Rettungsfahrten.',
 	'about.p4':
 		'Bestellungen erfolgen direkt auf dieser Website: Größe wählen, in den Warenkorb legen und Lieferdaten angeben — ganz ohne externe Formulare.',
+	'about.p4Demo':
+		'Der Online-Bestellvorgang ist noch eine Demo: Sie können eine Größe wählen, den Warenkorb füllen und das Formular ausprobieren, Bestellungen werden aber noch nicht angenommen oder geliefert.',
 	'about.note.title': 'Sprachen & Versandinformationen',
 	'about.countries.text': 'Verfügbar auf Englisch, Ukrainisch, Deutsch und Niederländisch.',
 	'about.countries.expanding':
@@ -76,8 +78,9 @@ export const de = {
 	'cart.decreaseQty': 'Menge verringern',
 	'cart.addedToast': '{name} ({size}) × {qty} hinzugefügt',
 	'checkout.shipping.title': 'Kontakt & Lieferadresse',
+	'checkout.stubModeTitle': 'Demo-Modus: Bestellungen werden noch nicht angenommen',
 	'checkout.stubModeBanner':
-		'Demo-Bestellmodus: Bestellungen werden lokal gespeichert, bis Online-Zahlung und Backend angebunden sind.',
+		'Sie können das Formular ausprobieren, aber es wird nichts an uns gesendet, abgebucht oder geliefert. Bitte geben Sie erfundene statt echter Daten ein.',
 	'checkout.form.name': 'Vollständiger Name',
 	'checkout.form.name.placeholder': 'Ihr vollständiger Name',
 	'checkout.form.email': 'E-Mail',
@@ -91,6 +94,7 @@ export const de = {
 	'checkout.form.comment': 'Anmerkung (optional)',
 	'checkout.form.comment.placeholder': 'Hinweise zur Lieferung...',
 	'checkout.form.submit': 'Bestellung bestätigen',
+	'checkout.form.submitDemo': 'Demo-Beleg erstellen',
 	'checkout.validation.name': 'Bitte geben Sie Ihren Namen ein (mind. 2 Zeichen)',
 	'checkout.validation.email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
 	'checkout.validation.phone': 'Bitte geben Sie eine gültige Telefonnummer ein',
@@ -98,9 +102,11 @@ export const de = {
 	'checkout.validation.city': 'Bitte geben Sie Ihre Stadt ein',
 	'checkout.validation.address': 'Bitte geben Sie eine Lieferadresse ein',
 	'checkout.success.title': 'Bestellung erfasst!',
+	'checkout.success.stubTitle': 'Nur eine Demo – es wurde nichts bestellt',
 	'checkout.success.orderNumber': 'Bestellnummer',
+	'checkout.success.stubNumber': 'Nummer des Demo-Belegs',
 	'checkout.success.stubNotice':
-		'Ihre Bestellübersicht wurde lokal gespeichert (Demo-Modus ohne angebundene Zahlung oder Serverversand).',
+		'Es wurde nichts an Vet Crew gesendet, daher wird nichts abgebucht oder geliefert. Diese Angaben gibt es nur in diesem Browser-Tab.',
 	'checkout.copyReceipt': 'Bestelldaten kopieren',
 	'checkout.receiptCopied': 'Bestelldaten in die Zwischenablage kopiert',
 	'checkout.newOrder': 'Neue Bestellung erstellen',

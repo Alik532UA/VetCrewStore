@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t, tFormat, type TranslationKey } from '#lib/i18n/index.ts';
+	import { isDemoCheckout } from '#lib/services/orderService.ts';
 	import { settings, type Locale } from '#lib/services/settings.svelte.ts';
 	import { localePath, withBase } from '#lib/utils/withBase.ts';
 	import PageMeta from '#lib/components/PageMeta.svelte';
@@ -55,7 +56,7 @@
 				</div>
 				<div class="about__text-item">
 					<div class="about__text-icon"><Icon name="globe" size="1.2rem" /></div>
-					<p>{t('about.p4')}</p>
+					<p>{t(isDemoCheckout ? 'about.p4Demo' : 'about.p4')}</p>
 				</div>
 			</div>
 		</div>

@@ -1,8 +1,13 @@
 import { absoluteLocale, absoluteFromRoot, INDEXED_PATHS, isHiddenRoute } from '#lib/config.ts';
 import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
+import { isDemoCheckout } from '#lib/services/orderService.ts';
 import { productService } from '#lib/services/products.ts';
 
 export const prerender = true;
+
+const ORDER_FORM = isDemoCheckout
+	? 'a demo order form (orders are not accepted yet)'
+	: 'an on-site order form';
 
 const BLURB: Record<string, { title: string; text: string }> = {
 	'/': {
@@ -19,7 +24,7 @@ const BLURB: Record<string, { title: string; text: string }> = {
 	},
 	'/cart': {
 		title: 'Cart & Checkout',
-		text: 'Shopping cart with sizes, quantities, USD subtotal, and on-site order form.'
+		text: `Shopping cart with sizes, quantities, USD subtotal, and ${ORDER_FORM}.`
 	}
 };
 
@@ -40,7 +45,7 @@ export function GET() {
 
 > Official merchandise store supporting Vet Crew’s animal rescue and veterinary care in Ukraine.
 
-The site currently offers ${count} merch products in USD (with indicative EUR and UAH equivalents on hover), local favorites and cart persistence, and an on-site order form.
+The site currently offers ${count} merch products in USD (with indicative EUR and UAH equivalents on hover), local favorites and cart persistence, and ${ORDER_FORM}.
 
 Every page exists in ${LOCALES.length} languages. ${DEFAULT_LOCALE.toUpperCase()} is served at the bare path and the rest under a prefix (${PREFIXED_LOCALES.map((locale) => `/${locale}`).join(', ')}).
 

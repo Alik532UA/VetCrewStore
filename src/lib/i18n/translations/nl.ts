@@ -27,6 +27,8 @@ export const nl = {
 		'Door Vet Crew merch te dragen of cadeau te doen, draag je direct bij aan diergeneeskundige zorg, vaccinaties, voer en reddingsritten.',
 	'about.p4':
 		'Bestellen gaat rechtstreeks via deze website: kies je maat, voeg items toe aan je winkelwagen en vul je bezorggegevens in zonder externe formulieren.',
+	'about.p4Demo':
+		'Online bestellen is nog een demo: je kunt een maat kiezen, je winkelwagen vullen en het formulier proberen, maar bestellingen worden nog niet aangenomen of bezorgd.',
 	'about.note.title': 'Talen & Bezorginformatie',
 	'about.countries.text': 'Beschikbaar in het Engels, Oekraïens, Duits en Nederlands.',
 	'about.countries.expanding':
@@ -76,8 +78,9 @@ export const nl = {
 	'cart.decreaseQty': 'Aantal verlagen',
 	'cart.addedToast': '{name} ({size}) × {qty} toegevoegd',
 	'checkout.shipping.title': 'Contact & Bezorggegevens',
+	'checkout.stubModeTitle': 'Demomodus: bestellingen worden nog niet aangenomen',
 	'checkout.stubModeBanner':
-		'Demo-bestelmodus: bestellingen worden lokaal opgeslagen totdat online betaling en backend zijn gekoppeld.',
+		'Je kunt het formulier proberen, maar er wordt niets naar ons verzonden, afgeschreven of bezorgd. Vul alsjeblieft verzonnen gegevens in plaats van je echte in.',
 	'checkout.form.name': 'Volledige naam',
 	'checkout.form.name.placeholder': 'Je volledige naam',
 	'checkout.form.email': 'E-mailadres',
@@ -91,6 +94,7 @@ export const nl = {
 	'checkout.form.comment': 'Opmerking (optioneel)',
 	'checkout.form.comment.placeholder': 'Bezorgvoorkeur of extra opmerking...',
 	'checkout.form.submit': 'Bestelling bevestigen',
+	'checkout.form.submitDemo': 'Demobon maken',
 	'checkout.validation.name': 'Vul je naam in (minimaal 2 tekens)',
 	'checkout.validation.email': 'Vul een geldig e-mailadres in',
 	'checkout.validation.phone': 'Vul een geldig telefoonnummer in',
@@ -98,9 +102,11 @@ export const nl = {
 	'checkout.validation.city': 'Vul je stad in',
 	'checkout.validation.address': 'Vul een bezorgadres in',
 	'checkout.success.title': 'Bestelling vastgelegd!',
+	'checkout.success.stubTitle': 'Alleen een demo – er is niets besteld',
 	'checkout.success.orderNumber': 'Bestelnummer',
+	'checkout.success.stubNumber': 'Nummer van de demobon',
 	'checkout.success.stubNotice':
-		'Je besteloverzicht is lokaal opgeslagen (demomodus zonder gekoppelde betaling of serververzending).',
+		'Er is niets naar Vet Crew verzonden, dus er wordt niets afgeschreven of bezorgd. Deze gegevens bestaan alleen in dit browsertabblad.',
 	'checkout.copyReceipt': 'Bestelgegevens kopiëren',
 	'checkout.receiptCopied': 'Bestelgegevens gekopieerd naar klembord',
 	'checkout.newOrder': 'Nieuwe bestelling maken',

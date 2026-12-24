@@ -96,9 +96,12 @@ export interface OrderPayload {
 	createdAt: string;
 }
 
+/** `stub` is the on-site demo: the order reaches nobody. Every other mode is a real shop. */
+export type OrderMode = 'stub' | 'firebase';
+
 export interface OrderReceipt {
 	orderId: string;
-	mode: 'stub' | 'firebase';
+	mode: OrderMode;
 	createdAt: string;
 	subtotalUsd: number;
 	items: OrderItem[];

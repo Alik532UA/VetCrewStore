@@ -16,6 +16,10 @@
 
 	let { receipt, onNewOrder }: Props = $props();
 
+	// The receipt's own mode, not the active transport: a demo receipt stays a demo one
+	// even if the shop goes live before this tab is closed.
+	const isDemo = $derived(receipt.mode === 'stub');
+
 	async function handleCopyReceipt() {
 		const lines = receipt.items
 			.map(
@@ -23,6 +27,7 @@
 			)
 			.join('\n');
 		const text = [
+			...(isDemo ? [t('checkout.success.stubTitle')] : []),
 			`Order: ${receipt.orderId}`,
 			`Customer: ${receipt.customer.name} (${receipt.customer.email}, ${receipt.customer.phone})`,
 			`Shipping: ${receipt.customer.country}, ${receipt.customer.city}, ${receipt.customer.address}`,
@@ -36,13 +41,16 @@
 
 <div class="checkout-receipt glass-card" role="status" data-testid="checkout-receipt-card">
 	<div class="receipt-icon">
-		<Icon name="check" size="3rem" />
+		<Icon name={isDemo ? 'idea' : 'check'} size="3rem" />
 	</div>
-	<h2>{t('checkout.success.title')}</h2>
+	<h2>{t(isDemo ? 'checkout.success.stubTitle' : 'checkout.success.title')}</h2>
 	<p class="receipt-id">
-		{t('checkout.success.orderNumber')}: <strong>{receipt.orderId}</strong>
+		{t(isDemo ? 'checkout.success.stubNumber' : 'checkout.success.orderNumber')}:
+		<strong>{receipt.orderId}</strong>
 	</p>
-	<p class="receipt-note">{t('checkout.success.stubNotice')}</p>
+	{#if isDemo}
+		<p class="receipt-note">{t('checkout.success.stubNotice')}</p>
+	{/if}
 
 	<div class="receipt-summary">
 		{#each receipt.items as item (item.slug + item.size)}
