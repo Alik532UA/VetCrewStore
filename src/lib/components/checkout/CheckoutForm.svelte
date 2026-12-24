@@ -4,7 +4,8 @@
 	import { t, type TranslationKey } from '#lib/i18n/index.ts';
 	import { track } from '#lib/services/analytics.ts';
 	import { cart } from '#lib/services/cart.svelte.ts';
-	import { isDemoCheckout, submitOrder } from '#lib/services/orderService.ts';
+	import { isDemoCheckout } from '#lib/services/orderService.ts';
+	import { placeOrder } from '#lib/services/placeOrder.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
@@ -31,6 +32,7 @@
 
 	let errors = $state<Partial<Record<keyof OrderFormValues, string>>>({});
 	let submitting = $state(false);
+	let submitFailed = $state(false);
 
 	interface FieldSpec {
 		name: Exclude<keyof OrderFormValues, 'comment'>;
@@ -104,6 +106,8 @@
 
 	async function handleSubmit(e: Event) {
 		e.preventDefault();
+		if (submitting) return;
+		submitFailed = false;
 		const parsed = orderSchema.safeParse(formData);
 
 		if (!parsed.success) {
@@ -123,20 +127,24 @@
 		errors = {};
 		submitting = true;
 		try {
-			const result = await submitOrder({
-				customer: parsed.data,
-				items: orderItems,
-				subtotalUsd,
-				locale: settings.locale,
-				createdAt: new Date().toISOString()
-			});
-			track('place_order', {
-				order_id: result.orderId,
-				items_count: orderItems.reduce((n, i) => n + i.quantity, 0),
-				subtotal_usd: subtotalUsd
-			});
-			cart.clear();
-			onSuccess(result);
+			const accepted = await placeOrder(
+				{
+					customer: parsed.data,
+					items: orderItems,
+					subtotalUsd,
+					locale: settings.locale,
+					createdAt: new Date().toISOString()
+				},
+				(receipt) => {
+					track('place_order', {
+						order_id: receipt.orderId,
+						items_count: receipt.items.reduce((n, i) => n + i.quantity, 0),
+						subtotal_usd: receipt.subtotalUsd
+					});
+					onSuccess(receipt);
+				}
+			);
+			submitFailed = !accepted;
 		} finally {
 			submitting = false;
 		}
@@ -197,6 +205,11 @@
 	</div>
 
 	<div class="checkout-submit">
+		{#if submitFailed}
+			<p class="error-text checkout-submit__error" role="alert" data-testid="checkout-submit-error">
+				{t('checkout.submitError')}
+			</p>
+		{/if}
 		<Button
 			type="submit"
 			size="lg"
@@ -286,6 +299,10 @@
 
 	.checkout-submit {
 		margin-top: var(--space-lg);
+	}
+
+	.checkout-submit__error {
+		margin: 0 0 var(--space-md);
 	}
 
 	:global(.checkout-submit__btn) {

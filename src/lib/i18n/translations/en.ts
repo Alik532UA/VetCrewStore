@@ -95,6 +95,8 @@ export const en = {
 	'checkout.form.comment.placeholder': 'Preferred delivery service or any note...',
 	'checkout.form.submit': 'Confirm Order',
 	'checkout.form.submitDemo': 'Create demo receipt',
+	'checkout.submitError':
+		'Something went wrong and the form was not submitted. Your cart and details are still here — please try again.',
 	'checkout.validation.name': 'Please enter your full name (at least 2 characters)',
 	'checkout.validation.email': 'Please enter a valid email address',
 	'checkout.validation.phone': 'Please enter a valid phone number',

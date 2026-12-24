@@ -50,6 +50,15 @@ test('a visitor can go from the home page to a product, add to cart, and place a
 	await expect(receipt.getByRole('heading')).toContainText('no order was placed');
 	await expect(receipt).toContainText('VCS-');
 	await expect(receipt).toContainText('29');
+
+	// The receipt holds personal data: a reload may bring it back, leaving the page ends it.
+	await page.reload();
+	await expect(receipt).toBeVisible();
+	await page.getByTestId('checkout-catalog-link').click();
+	await expect(page).toHaveURL(/\/$/);
+	expect(
+		await page.evaluate(() => sessionStorage.getItem('vetcrewstore_last_order_receipt'))
+	).toBeNull();
 });
 
 test('the checkout form refuses to submit empty and announces validation errors', async ({

@@ -95,6 +95,8 @@ export const uk = {
 	'checkout.form.comment.placeholder': 'Побажання щодо доставки або уточнення...',
 	'checkout.form.submit': 'Підтвердити замовлення',
 	'checkout.form.submitDemo': 'Створити демо-чек',
+	'checkout.submitError':
+		'Сталася помилка, форму не надіслано. Кошик і введені дані лишилися на місці — спробуйте ще раз.',
 	'checkout.validation.name': 'Вкажіть ім’я (щонайменше 2 символи)',
 	'checkout.validation.email': 'Вкажіть коректну email-адресу',
 	'checkout.validation.phone': 'Вкажіть коректний номер телефону',

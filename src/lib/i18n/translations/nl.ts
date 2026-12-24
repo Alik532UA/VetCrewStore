@@ -95,6 +95,8 @@ export const nl = {
 	'checkout.form.comment.placeholder': 'Bezorgvoorkeur of extra opmerking...',
 	'checkout.form.submit': 'Bestelling bevestigen',
 	'checkout.form.submitDemo': 'Demobon maken',
+	'checkout.submitError':
+		'Er ging iets mis en het formulier is niet verzonden. Je winkelwagen en gegevens staan er nog – probeer het opnieuw.',
 	'checkout.validation.name': 'Vul je naam in (minimaal 2 tekens)',
 	'checkout.validation.email': 'Vul een geldig e-mailadres in',
 	'checkout.validation.phone': 'Vul een geldig telefoonnummer in',

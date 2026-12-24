@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { OrderReceipt } from '#lib/data/types.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { track } from '#lib/services/analytics.ts';
@@ -13,7 +14,12 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import PriceTag from '#lib/components/ui/PriceTag.svelte';
 
-	let receipt = $state<OrderReceipt | null>(getLastOrderReceipt());
+	// A stored receipt is there for a reload of this page. Once something new is in the
+	// cart it is history, and showing it would hide the cart.
+	let receipt = $state<OrderReceipt | null>(cart.lines.length === 0 ? getLastOrderReceipt() : null);
+
+	// Leaving the page ends its use; a reload does not run this cleanup.
+	onMount(() => clearLastOrderReceipt);
 
 	function handleOrderSuccess(next: OrderReceipt) {
 		receipt = next;

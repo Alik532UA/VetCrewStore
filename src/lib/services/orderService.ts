@@ -12,6 +12,17 @@ import { storage } from '#lib/services/storage.ts';
 
 const LAST_RECEIPT_KEY = 'last_order_receipt';
 
+/**
+ * How long a reload may still bring the receipt back. It holds a name, a phone and an
+ * address, and browsers restore `sessionStorage` together with a reopened tab, so
+ * "until the tab is closed" is not a limit.
+ */
+const RECEIPT_TTL_MS = 30 * 60 * 1000;
+
+/** Crockford base32: no I, L, O or U, so a number read aloud or retyped survives it. */
+const ID_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const ID_GROUP = 5;
+
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -79,8 +90,12 @@ function generateOrderId(now = new Date()): string {
 	const yyyy = now.getUTCFullYear();
 	const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
 	const dd = String(now.getUTCDate()).padStart(2, '0');
-	const suffix = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
-	return `VCS-${yyyy}${mm}${dd}-${suffix}`;
+	// 32 symbols divide 256 evenly, so the remainder is unbiased: 50 random bits in all.
+	const suffix = Array.from(
+		crypto.getRandomValues(new Uint8Array(ID_GROUP * 2)),
+		(byte) => ID_ALPHABET[byte % ID_ALPHABET.length]
+	).join('');
+	return `VCS-${yyyy}${mm}${dd}-${suffix.slice(0, ID_GROUP)}-${suffix.slice(ID_GROUP)}`;
 }
 
 export class StubOrderTransport implements OrderTransport {
@@ -111,8 +126,12 @@ export async function submitOrder(payload: OrderPayload): Promise<OrderReceipt> 
 	return receipt;
 }
 
+/** The receipt a reload should show again. An expired or unreadable one is removed. */
 export function getLastOrderReceipt(): OrderReceipt | null {
-	return storage.session.getJSON(LAST_RECEIPT_KEY, isOrderReceipt);
+	const receipt = storage.session.getJSON(LAST_RECEIPT_KEY, isOrderReceipt);
+	if (receipt && Date.now() - Date.parse(receipt.createdAt) < RECEIPT_TTL_MS) return receipt;
+	clearLastOrderReceipt();
+	return null;
 }
 
 export function clearLastOrderReceipt(): void {

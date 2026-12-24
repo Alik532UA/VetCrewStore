@@ -95,6 +95,8 @@ export const de = {
 	'checkout.form.comment.placeholder': 'Hinweise zur Lieferung...',
 	'checkout.form.submit': 'Bestellung bestätigen',
 	'checkout.form.submitDemo': 'Demo-Beleg erstellen',
+	'checkout.submitError':
+		'Etwas ist schiefgelaufen, das Formular wurde nicht abgeschickt. Warenkorb und Angaben sind noch da – bitte versuchen Sie es erneut.',
 	'checkout.validation.name': 'Bitte geben Sie Ihren Namen ein (mind. 2 Zeichen)',
 	'checkout.validation.email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
 	'checkout.validation.phone': 'Bitte geben Sie eine gültige Telefonnummer ein',
