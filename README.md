@@ -71,7 +71,7 @@ npm run dev
 
 ## Стандарти
 
-Загальні правила — у пакеті [`sveltekit-canon/selection_criteria/v9`](../../sveltekit-canon/selection_criteria/v9/README.md).
+Загальні правила — у пакеті [`sveltekit-canon/selection_criteria/archive/v9`](../../sveltekit-canon/selection_criteria/archive/v9/README.md).
 Специфіка цього проєкту — в [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md).
 Інструкції для AI-асистентів — в [AGENTS.md](AGENTS.md).
 Внутрішня документація — `.private/docs/` (`adr/`, `specs/`, `analysis/`, `notes/`).
